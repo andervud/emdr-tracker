@@ -1,14 +1,42 @@
 # EMDR Tracker
 
-Русскоязычный и англоязычный инструмент визуальной стимуляции. Все 11 траекторий доступны без аккаунта. Подходит для знакомства с этим элементом EMDR или использования во время сессии со специалистом. Не заменяет психотерапию.
+**[Запустить тренажёр онлайн →](https://andervud.github.io/emdr-tracker/)** — бесплатно, без установки и регистрации.
+
+На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.
+
+Русскоязычный и англоязычный инструмент визуальной стимуляции с 11 траекториями. Подходит для знакомства с этим элементом EMDR или использования во время сессии со специалистом. Не заменяет психотерапию.
 
 ## Использование
 
-Откройте сайт в браузере и нажмите «Запустить тренажёр». В настройках тренажёра можно менять траекторию, скорость, размер и цвет точки, звук и число повторов. Пауза доступна на экране и по клавише пробела.
+Откройте сайт и нажмите «Запустить тренажёр». Настройте траекторию, скорость, размер и цвет шарика, звук и число повторов. Для полного экрана нажмите значок рядом с кнопкой «Начать». Пауза доступна на экране и по клавише пробела. Смартфоны поддерживаются: рекомендация о большем экране касается удобства просмотра.
 
-## Сборка
+## Скриншоты / Screenshots
 
-С Node.js 20.9 или новее выполните:
+Реальные кадры из Chromium, 1440 × 900, с настройками по умолчанию и без личных данных.
+Actual Chromium captures at 1440 × 900 with default settings and no personal data.
+
+**Движение шарика / Trainer running**
+
+![Запущенный тренажёр: шарик движется по экрану / The trainer running on a desktop screen](assets/screenshots/trainer-running.jpg)
+
+**Настройки / Settings**
+
+![Настройки траекторий, повторов, скорости и оформления / Desktop trainer settings](assets/screenshots/trainer-settings.jpg)
+
+## English
+
+**[Open the trainer online →](https://andervud.github.io/emdr-tracker/)** — free, with no installation or account needed.
+
+You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.
+
+A visual stimulation tool with Russian and English interfaces and 11 motion paths. Open the website and select **Open trainer**. Adjust the path, speed, ball size and colours, sound and repetitions. Use the full-screen icon next to **Start** for a larger view. Select **Pause** or press Space at any time. Phones remain supported; the larger-screen advice is about viewing comfort. This tool is not a substitute for therapy.
+
+## Для разработчиков / For developers
+
+Для запуска тренажёра достаточно ссылки выше. Следующие команды нужны только для сборки и проверки исходников.
+Use the link above to run the trainer. The commands below are for building and testing the source only.
+
+С Node.js 20.9 или новее / With Node.js 20.9 or later:
 
 ```sh
 npm --prefix web ci --ignore-scripts --no-audit --no-fund
@@ -17,22 +45,15 @@ node open-edition/smoke.cjs
 node open-edition/sound.cjs
 ```
 
-Для тестов нужен Chromium. Можно использовать системный или установить Playwright Chromium командой `node web/node_modules/playwright/cli.js install chromium`. Результат сборки: `index.html` в `open-edition/dist/`. Для своего сайта достаточно перенести этот файл на статический хостинг; для запуска конечным пользователем сборочные инструменты не нужны.
+Для тестов нужен Chromium. Можно использовать системный или установить Playwright Chromium командой `node web/node_modules/playwright/cli.js install chromium`.
+The browser checks require Chromium, either installed on the system or through Playwright.
 
-## English
+GitHub Pages source: `main:/docs`. The build writes `docs/index.html`, an empty `docs/.nojekyll` and a test copy in `open-edition/dist/`. Only `docs/` is served as the website. README screenshots stay in `assets/screenshots/` and are not loaded by the trainer.
 
-A free visual stimulation tool with Russian and English interfaces and 11 motion paths. Open the website and select Open trainer. Select Pause or press Space at any time. No account or installation is needed. This tool is not a substitute for therapy.
+To repeat browser checks against the hosted site, set `EMDR_TEST_URL=https://andervud.github.io/emdr-tracker/` when running the smoke and sound checks.
 
-## Hosting and licenses
+## Лицензии / Licenses
 
-GitHub Pages source: `main:/docs`. Serve only `docs/`.
-The build writes `docs/index.html` and an empty `docs/.nojekyll`.
-To repeat the browser checks against a hosted site, set `EMDR_TEST_URL` to its
-full URL when running the smoke and sound checks.
+Original project code is MIT licensed; third-party licenses remain unchanged. See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and [source provenance](PROVENANCE.md).
 
-Original project code is MIT licensed; third-party licenses remain unchanged.
-See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and
-[source provenance](PROVENANCE.md). The delivered page has a hash-based CSP.
-Inline style attributes support animated position and custom colors; remote
-connections, forms, frames, objects and workers are blocked. GitHub Pages
-cannot enforce a custom frame-ancestors header through a meta tag.
+The delivered page has a hash-based CSP. Inline style attributes support animated position and custom colours; remote connections, forms, frames, objects and workers are blocked. GitHub Pages cannot enforce a custom frame-ancestors header through a meta tag.

@@ -16,6 +16,10 @@ const file = process.env.EMDR_TEST_URL || pathToFileURL(path.resolve(__dirname,'
       assert.equal(await p.locator('html').getAttribute('lang'),expected);
       assert.equal(await p.locator('h1').innerText(),expected==='ru'?'Тренажёр движений глаз':'Eye movement trainer');
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+      assert.equal(await p.locator('#screenAdvice').innerText(),expected==='ru'?"На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.":"You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.");
+      assert.equal(await p.locator('#screenAdvice').isVisible(),true);
+      assert.equal(await p.locator('#launchTrainer').isEnabled(),true);
+      assert.ok(await p.locator('#screenAdvice').evaluate(el=>{const a=el.getBoundingClientRect(),b=document.querySelector('#launchTrainer').getBoundingClientRect();return a.top>b.bottom&&a.left>=0&&a.right<=innerWidth;}));
       await p.locator('#previewButton').click();
       assert.equal(await p.locator('#previewDot').getAttribute('data-playing'),'true');
       await p.locator('#launchTrainer').click();
@@ -52,6 +56,7 @@ const file = process.env.EMDR_TEST_URL || pathToFileURL(path.resolve(__dirname,'
       const target=expected==='ru'?'en':'ru';
       await drawer.locator('[data-language='+target+']').click();
       assert.equal(await p.locator('html').getAttribute('lang'),target);
+      assert.equal(await p.locator('#screenAdvice').textContent(),target==='ru'?"На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.":"You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.");
       assert.equal(await p.locator('.drawerTitle').innerText(),target==='en'?'Settings':'Настройки');
       assert.ok((await p.locator('#status').innerText()).includes(target==='en'?'figure eight':'восьмёрка'));
       const cyr=await p.evaluate(()=>{const w=document.createTreeWalker(document.body,5);const out=[];while(w.nextNode()){const n=w.currentNode;if(n.nodeType===3){if(!n.parentElement.closest('script,style')&&/[а-яё]/iu.test(n.textContent))out.push(n.textContent.trim())}else for(const a of ['title','aria-label']){const t=n.getAttribute(a);if(t&&t!=='Русский'&&/[а-яё]/iu.test(t))out.push(t)}}return out;});

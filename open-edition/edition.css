@@ -60,3 +60,5 @@ body.theme-light .drawer {
 .panelOptions .edition-languages button {border:0;border-radius:6px;min-width:44px;min-height:40px;color:var(--d-text)}
 .panelOptions .edition-languages button[aria-pressed="true"] {background:var(--panel-selected);color:var(--d-text)}
 #soundTestStatus:empty {display:none}
+
+.ed-actions .ed-screenAdvice {max-width:48ch;font-size:14px;line-height:1.55;text-wrap:pretty}

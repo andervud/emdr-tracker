@@ -5,6 +5,8 @@ PUBLICATION_FILES.txt
 README.md
 SHA256SUMS
 THIRD_PARTY_NOTICES.md
+assets/screenshots/trainer-running.jpg
+assets/screenshots/trainer-settings.jpg
 docs/.nojekyll
 docs/index.html
 licenses/playwright-LICENSE.txt
