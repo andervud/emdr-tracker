@@ -1,0 +1,4 @@
+node_modules/
+open-edition/dist/
+.env*
+*.sqlite*

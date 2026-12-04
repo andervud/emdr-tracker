@@ -1,0 +1,14 @@
+{
+  "name": "emdr-tracker-open-build",
+  "private": true,
+  "devDependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "@playwright/test": "1.58.0"
+  },
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=20.9"
+  }
+}
