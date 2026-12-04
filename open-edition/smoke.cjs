@@ -12,6 +12,7 @@ const file = process.env.EMDR_TEST_URL || pathToFileURL(path.resolve(__dirname,'
       const p=await context.newPage(), requests=[], errors=[]; p.setDefaultTimeout(5000);
       p.on('request',req=>{if(/^https?:/.test(req.url()) && !(req.isNavigationRequest() && req.frame() === p.mainFrame() && req.url() === file)) requests.push(req.url());});
       p.on('pageerror',e=>errors.push(e.message));
+      await p.addInitScript(()=>{window.cspViolations=[];document.addEventListener('securitypolicyviolation',e=>window.cspViolations.push(e.effectiveDirective));});
       await p.goto(file);
       assert.equal(await p.locator('html').getAttribute('lang'),expected);
       assert.equal(await p.locator('h1').innerText(),expected==='ru'?'Тренажёр движений глаз':'Eye movement trainer');
@@ -19,6 +20,20 @@ const file = process.env.EMDR_TEST_URL || pathToFileURL(path.resolve(__dirname,'
       assert.equal(await p.locator('#screenAdvice').innerText(),expected==='ru'?"На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.":"You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.");
       assert.equal(await p.locator('#screenAdvice').isVisible(),true);
       assert.equal(await p.locator('#launchTrainer').isEnabled(),true);
+      const support=p.locator('[data-support-link]');
+      assert.equal(await support.count(),2);
+      assert.equal(await p.locator('#about h2').innerText(),expected==='ru'?'О проекте':'About the project');
+      assert.equal(await p.locator('#about .ed-aboutBody > p').first().innerText(),expected==='ru'?'Все возможности тренажёра бесплатны. Поддержка в Telegram добровольная и не влияет на доступ.':'All trainer features are free. Support on Telegram is optional and does not affect access.');
+      for(const link of await support.all()) {
+        assert.equal(await link.innerText(),expected==='ru'?'Поддержать проект':'Support the project');
+        assert.equal(await link.getAttribute('href'),'https://t.me/emdr_tracker/2');
+        assert.equal(await link.getAttribute('target'),'_blank');
+        assert.deepEqual((await link.getAttribute('rel')).split(/\s+/).sort(),['noopener','noreferrer']);
+        assert.equal(await link.isVisible(),true);
+      }
+      assert.equal(await p.locator('.ed-actions [data-support-link],#app [data-support-link]').count(),0);
+      assert.equal(await p.locator('.ed-footer [data-support-link]').count(),1);
+
       assert.ok(await p.locator('#screenAdvice').evaluate(el=>{const a=el.getBoundingClientRect(),b=document.querySelector('#launchTrainer').getBoundingClientRect();return a.top>b.bottom&&a.left>=0&&a.right<=innerWidth;}));
       await p.locator('#previewButton').click();
       assert.equal(await p.locator('#previewDot').getAttribute('data-playing'),'true');
@@ -58,6 +73,7 @@ const file = process.env.EMDR_TEST_URL || pathToFileURL(path.resolve(__dirname,'
       assert.equal(await p.locator('html').getAttribute('lang'),target);
       assert.equal(await p.locator('#screenAdvice').textContent(),target==='ru'?"На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.":"You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.");
       assert.equal(await p.locator('.drawerTitle').innerText(),target==='en'?'Settings':'Настройки');
+      assert.deepEqual(await support.allTextContents(),Array(2).fill(target==='en'?'Support the project':'Поддержать проект'));
       assert.ok((await p.locator('#status').innerText()).includes(target==='en'?'figure eight':'восьмёрка'));
       const cyr=await p.evaluate(()=>{const w=document.createTreeWalker(document.body,5);const out=[];while(w.nextNode()){const n=w.currentNode;if(n.nodeType===3){if(!n.parentElement.closest('script,style')&&/[а-яё]/iu.test(n.textContent))out.push(n.textContent.trim())}else for(const a of ['title','aria-label']){const t=n.getAttribute(a);if(t&&t!=='Русский'&&/[а-яё]/iu.test(t))out.push(t)}}return out;});
       if(target==='en') assert.deepEqual(cyr,[]);
@@ -90,6 +106,7 @@ const file = process.env.EMDR_TEST_URL || pathToFileURL(path.resolve(__dirname,'
       assert.equal(await p.locator('.dirBtn[aria-pressed="true"]').count(),2,'Manual selection survives reload');
       assert.deepEqual(requests,[]);
       assert.deepEqual(errors,[]);
+      assert.deepEqual(await p.evaluate(()=>window.cspViolations),[]);
       console.log(locale+': locale, switch, stored preference, 11 paths, motion, Tab/Shift+Tab, stop, reopening and zero requests');
       await context.close();
     }

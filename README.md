@@ -31,6 +31,11 @@ You can try the trainer on a phone. For a more comfortable view, open it on a la
 
 A visual stimulation tool with Russian and English interfaces and 11 motion paths. Open the website and select **Open trainer**. Adjust the path, speed, ball size and colours, sound and repetitions. Use the full-screen icon next to **Start** for a larger view. Select **Pause** or press Space at any time. Phones remain supported; the larger-screen advice is about viewing comfort. This tool is not a substitute for therapy.
 
+## Поддержка / Support
+
+Все возможности остаются бесплатными. [Поддержать проект в Telegram](https://t.me/emdr_tracker/2) можно добровольно; это не влияет на доступ.
+All features remain free. [Support the project on Telegram](https://t.me/emdr_tracker/2) is optional and does not affect access.
+
 ## Для разработчиков / For developers
 
 Для запуска тренажёра достаточно ссылки выше. Следующие команды нужны только для сборки и проверки исходников.
@@ -49,6 +54,8 @@ node open-edition/sound.cjs
 The browser checks require Chromium, either installed on the system or through Playwright.
 
 GitHub Pages source: `main:/docs`. The build writes `docs/index.html`, an empty `docs/.nojekyll` and a test copy in `open-edition/dist/`. Only `docs/` is served as the website. README screenshots stay in `assets/screenshots/` and are not loaded by the trainer.
+
+The confirmed support destination `https://t.me/emdr_tracker/2` is version-controlled as `supportUrl` in `open-edition/build.cjs`. The default build includes the same plain links as the published site, without environment variables. No Telegram script, widget or request runs on page load.
 
 To repeat browser checks against the hosted site, set `EMDR_TEST_URL=https://andervud.github.io/emdr-tracker/` when running the smoke and sound checks.
 

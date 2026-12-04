@@ -20,7 +20,9 @@ Publication hardening adds hash-based CSP, a referrer policy and React's
 attribution notice. At initial publication, script and stylesheet contents matched
 the approved candidate. Later updates add bilingual viewing advice while retaining hash-based
 CSP. README screenshots are genuine Chromium captures in a fresh browser
-context, with default demo settings and no personal data. Donation support
-configuration was removed from the build. Only docs/ is intended for GitHub Pages; build and test tools stay outside
+context, with default demo settings and no personal data. The optional support link uses the owner-confirmed public Telegram post
+https://t.me/emdr_tracker/2. Its fixed destination is version-controlled in the
+build, so the default documented build remains reproducible. No external widget
+or payment code is included. Only docs/ is intended for GitHub Pages; build and test tools stay outside
 that directory. Browser preferences are created locally when the visitor uses
 the app, and no visitor data is bundled in the release.

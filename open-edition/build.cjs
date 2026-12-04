@@ -22,6 +22,9 @@ const compiled = ts.transpileModule(trainer, { compilerOptions: { jsx: ts.JsxEmi
 const mod = {exports:{}};
 Function('require', 'module', 'exports', compiled)(req, mod, mod.exports);
 const controls = renderToStaticMarkup(react.createElement(mod.exports.default, {localPreview:true}));
+// Version-controlled destination keeps the documented default build reproducible.
+const supportUrl = 'https://t.me/emdr_tracker/2';
+const supportLink = `<a class="ed-support" data-support-link href="${supportUrl}" target="_blank" rel="noopener noreferrer">Поддержать проект</a>`;
 const heading = 'Тренажёр движений глаз';
 const sub = 'Следите взглядом за шариком на экране. Настройте его скорость, размер и траекторию.';
 const languages = '<span class="edition-languages"><button type="button" lang="ru" data-language="ru" aria-label="Русский">RU</button><button type="button" lang="en" data-language="en" aria-label="English">EN</button></span>';
@@ -41,7 +44,8 @@ const home = `<div class="ed-page" id="home">
 <p>Тренажёр помогает задать ритм движения глаз. Можно познакомиться с этим элементом метода или использовать приложение во время сессии со специалистом.</p>
 <ul class="ed-sources"><li><a class="ed-source" href="https://pubmed.ncbi.nlm.nih.gov/38300721/">Исследование движений глаз и воспоминаний</a></li><li><a class="ed-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12514334/">Систематический обзор EMDR при ПТСР</a></li><li><a class="ed-source" href="https://www.nice.org.uk/guidance/ng116/chapter/Recommendations#psychological-interventions-for-adults">Клинические рекомендации NICE по ПТСР</a></li></ul></div></section>
 <section class="ed-section"><div class="ed-sectionIntro"><h2>Частые вопросы</h2></div><div class="ed-questions"><details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.</p></details><details><summary>Как остановить движение?</summary><p>Нажмите кнопку «Пауза» на экране или пробел на клавиатуре.</p></details></div></section>
-</main><footer class="ed-footer"><div class="ed-footerInner"><span>EMDR Tracker</span></div></footer></div>`;
+<section class="ed-section" id="about"><div class="ed-sectionIntro"><h2>О проекте</h2></div><div class="ed-aboutBody"><p>Все возможности тренажёра бесплатны. Поддержка в Telegram добровольная и не влияет на доступ.</p><p>${supportLink}</p></div></section>
+</main><footer class="ed-footer"><div class="ed-footerInner"><span>EMDR Tracker</span>${supportLink}</div></footer></div>`;
 const markup = controls.replace('id="app"', 'id="app" inert aria-hidden="true"')
   .replace('<div class="hudStatus"','<button id="reopenSettings" class="hudBtn" type="button">Настройки</button><div class="hudStatus"')
   .replace('<div class="drawerBody">',`<div class="drawerBody"><div class="panelLead">

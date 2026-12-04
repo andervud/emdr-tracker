@@ -125,5 +125,7 @@
   "Изначально выбраны все 11. Нажмите на значок, чтобы убрать или вернуть траекторию. Во время движения: Tab вперёд, Shift + Tab назад.": "All 11 paths are selected initially. Select an icon to remove or restore a path. While moving: Tab goes forward, Shift + Tab goes back.",
   "Нужно ли что-то устанавливать?": "Do I need to install anything?",
   "Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.": "No. Just open this page and select Open trainer. No account is needed.",
-  "На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.": "You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path."
+  "На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.": "You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.",
+  "О проекте": "About the project",
+  "Все возможности тренажёра бесплатны. Поддержка в Telegram добровольная и не влияет на доступ.": "All trainer features are free. Support on Telegram is optional and does not affect access."
 }

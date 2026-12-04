@@ -62,3 +62,6 @@ body.theme-light .drawer {
 #soundTestStatus:empty {display:none}
 
 .ed-actions .ed-screenAdvice {max-width:48ch;font-size:14px;line-height:1.55;text-wrap:pretty}
+
+.ed-aboutBody {display:grid;gap:12px;max-width:62ch;font-size:15px;line-height:1.65;color:var(--secondary)}
+.ed-aboutBody .ed-support {color:var(--plum);text-underline-offset:3px}
