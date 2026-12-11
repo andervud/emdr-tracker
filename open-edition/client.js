@@ -69,6 +69,8 @@ function updatePreview() {
 }
 function applyLanguage() {
   root.lang=language;
+  $('shareLabel').textContent = tr(navigator.share ? 'Поделиться тренажёром' : 'Скопировать ссылку');
+  $('shareStatus').textContent = '';
   document.title=tr('Тренажёр движений глаз')+' | EMDR Tracker';
   for(const [node,original,phrase] of textNodes) {
     if(node.isConnected) node.data=language==='ru' ? original : original.replace(/\S[\s\S]*\S|\S/u,tr(phrase));
@@ -109,3 +111,39 @@ $('launchTrainer').addEventListener('click',()=>{
 });
 for(const button of document.querySelectorAll('.edition-languages')) button.setAttribute('role','group');
 applyLanguage();
+
+const support = $('support');
+const share = $('shareTrainer');
+const link = $('trainerUrl');
+$('openSupport').addEventListener('click',()=>{
+  playing = false;
+  updatePreview();
+  $('manualShare').hidden = true;
+  $('shareStatus').textContent = '';
+  support.showModal();
+});
+$('closeSupport').addEventListener('click',()=>support.close());
+support.addEventListener('click',event=>{
+  if(event.target !== support) return;
+  const box = support.getBoundingClientRect();
+  if(event.clientX < box.left || event.clientX > box.right ||
+     event.clientY < box.top || event.clientY > box.bottom) support.close();
+});
+share.addEventListener('click',async ()=>{
+  if(navigator.share) {
+    try {
+      await navigator.share({title:'EMDR Tracker',url:link.value});
+      return;
+    } catch (error) {
+      if(error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(link.value);
+    $('shareStatus').textContent = tr('Ссылка скопирована');
+  } catch {
+    $('manualShare').hidden = false;
+    link.focus();
+    link.select();
+  }
+});

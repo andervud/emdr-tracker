@@ -38,8 +38,9 @@ You can use the trainer on a phone. For a wider path, use a larger screen and se
 
 ## Поддержка / Support
 
-Все возможности остаются бесплатными. [Поддержать проект в Telegram](https://t.me/emdr_tracker/2) можно добровольно; это не влияет на доступ.
-All features remain free. [Support the project on Telegram](https://t.me/emdr_tracker/2) is optional and does not affect access.
+[Поддержать проект](https://andervud.github.io/emdr-tracker/#about) можно, поделившись ссылкой на тренажёр или отправив звёзды в Telegram. Все функции остаются бесплатными.
+
+[Support the project](https://andervud.github.io/emdr-tracker/#about) by sharing the trainer or sending Telegram Stars. All features remain free.
 
 ## Для разработчиков / For developers
 
@@ -60,7 +61,7 @@ The browser checks require Chromium, either installed on the system or through P
 
 GitHub Pages source: `main:/docs`. The build writes `docs/index.html`, an empty `docs/.nojekyll` and a test copy in `open-edition/dist/`. Only `docs/` is served as the website. README screenshots stay in `assets/screenshots/` and are not loaded by the trainer.
 
-The confirmed support destination `https://t.me/emdr_tracker/2` is version-controlled as `supportUrl` in `open-edition/build.cjs`. The default build includes the same plain links as the published site, without environment variables. No Telegram script, widget or request runs on page load.
+The confirmed support destination `https://t.me/emdr_tracker/2` is version-controlled as `supportUrl` in `open-edition/build.cjs`. The default build includes the same support dialog as the published site, without environment variables. No Telegram script, widget or request runs on page load.
 
 To repeat browser checks against the hosted site, set `EMDR_TEST_URL=https://andervud.github.io/emdr-tracker/` when running the smoke and sound checks.
 

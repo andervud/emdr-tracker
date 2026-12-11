@@ -127,7 +127,16 @@
   "Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.": "No. Just open this page and select Open trainer. No account is needed.",
   "На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.": "You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.",
   "О проекте": "About the project",
-  "Все возможности тренажёра бесплатны. Поддержка в Telegram добровольная и не влияет на доступ.": "All trainer features are free. Support on Telegram is optional and does not affect access.",
   "Диагональ": "Diagonal",
-  "Восьмёрка": "Figure eight"
+  "Восьмёрка": "Figure eight",
+  "EMDR Tracker работает без рекламы и регистрации. Все функции доступны бесплатно.": "EMDR Tracker is free to use, with no ads or account required.",
+  "Наверх ↑": "Back to top ↑",
+  "Закрыть окно": "Close dialog",
+  "Если тренажёр вам пригодился, расскажите о нём другим или отправьте звёзды в Telegram.": "If you found the trainer useful, share it with others or send stars on Telegram.",
+  "Поделиться тренажёром": "Share the trainer",
+  "Скопируйте ссылку вручную": "Copy the link manually",
+  "Ссылка скопирована": "Link copied",
+  "Скопировать ссылку": "Copy link",
+  "Откройте пост и выберите звезду в реакциях.": "Open the post and select the star reaction.",
+  "Поддержка добровольна. Все функции остаются бесплатными.": "Support is optional. All features remain free."
 }

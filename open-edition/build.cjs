@@ -24,7 +24,22 @@ Function('require', 'module', 'exports', compiled)(req, mod, mod.exports);
 const controls = renderToStaticMarkup(react.createElement(mod.exports.default, {localPreview:true}));
 // Version-controlled destination keeps the documented default build reproducible.
 const supportUrl = 'https://t.me/emdr_tracker/2';
-const supportLink = `<a class="ed-support" data-support-link href="${supportUrl}" target="_blank" rel="noopener noreferrer">Поддержать проект</a>`;
+const supportDialog = `<dialog id="support" aria-labelledby="supportTitle" aria-describedby="supportIntro">
+  <button type="button" id="closeSupport" aria-label="Закрыть окно" autofocus>×</button>
+  <h2 id="supportTitle">Поддержать проект</h2>
+  <p id="supportIntro">Если тренажёр вам пригодился, расскажите о нём другим или отправьте звёзды в Telegram.</p>
+  <button type="button" class="ed-choice" id="shareTrainer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 11l6-4M9 13l6 4"/></svg>
+    <span id="shareLabel">Поделиться тренажёром</span>
+  </button>
+  <div id="manualShare" hidden><label for="trainerUrl">Скопируйте ссылку вручную</label><input id="trainerUrl" readonly value="https://andervud.github.io/emdr-tracker/"></div>
+  <p id="shareStatus" role="status"></p>
+  <a class="ed-choice" href="${supportUrl}" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg>
+    <span>Telegram Stars<small>Откройте пост и выберите звезду в реакциях.</small></span>
+  </a>
+  <p class="ed-note">Поддержка добровольна. Все функции остаются бесплатными.</p>
+</dialog>`;
 const heading = 'Тренажёр движений глаз';
 const sub = 'Выберите одну из 11 траекторий, задайте удобную скорость и следите взглядом за шариком.';
 const languages = '<span class="edition-languages"><button type="button" lang="ru" data-language="ru" aria-label="Русский">RU</button><button type="button" lang="en" data-language="en" aria-label="English">EN</button></span>';
@@ -75,8 +90,8 @@ const home = `<div class="ed-page" id="home">
 <p>Тренажёр помогает задать ритм движения глаз. Можно познакомиться с этим элементом метода или использовать приложение во время сессии со специалистом.</p>
 <ul class="ed-sources"><li><a class="ed-source" href="https://pubmed.ncbi.nlm.nih.gov/38300721/">Исследование движений глаз и воспоминаний</a></li><li><a class="ed-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12514334/">Систематический обзор EMDR при ПТСР</a></li><li><a class="ed-source" href="https://www.nice.org.uk/guidance/ng116/chapter/Recommendations#psychological-interventions-for-adults">Клинические рекомендации NICE по ПТСР</a></li></ul></div></section>
 <section class="ed-section" id="faq"><div class="ed-sectionIntro"><h2>Частые вопросы</h2></div><div class="ed-questions"><details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.</p></details><details><summary>Как остановить движение?</summary><p>Нажмите кнопку «Пауза» на экране или пробел на клавиатуре.</p></details></div></section>
-<section class="ed-section" id="about"><div class="ed-sectionIntro"><h2>О проекте</h2></div><div class="ed-aboutBody"><p>Все возможности тренажёра бесплатны. Поддержка в Telegram добровольная и не влияет на доступ.</p><p>${supportLink}</p></div></section>
-</main><footer class="ed-footer"><div class="ed-footerInner"><span>EMDR Tracker</span>${supportLink}</div></footer></div>`;
+<section class="ed-section" id="about"><div class="ed-sectionIntro"><h2>О проекте</h2></div><div class="ed-aboutBody"><p>EMDR Tracker работает без рекламы и регистрации. Все функции доступны бесплатно.</p><p><button type="button" id="openSupport" aria-haspopup="dialog" aria-controls="support"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3.5 12C-2 5 7 0 12 6c5-6 14-1 8.5 6Z"/></svg>Поддержать проект</button></p></div></section>
+</main><footer class="ed-footer"><div class="ed-footerInner"><span>EMDR Tracker</span><a href="#home">Наверх ↑</a></div></footer>${supportDialog}</div>`;
 const markup = controls.replace('id="app"', 'id="app" inert aria-hidden="true"')
   .replace('<div class="hudStatus"','<button id="reopenSettings" class="hudBtn" type="button">Настройки</button><div class="hudStatus"')
   .replace('<div class="drawerBody">',`<div class="drawerBody"><div class="panelLead">
