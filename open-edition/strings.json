@@ -111,7 +111,7 @@
   "Язык интерфейса": "Interface language",
   "Выйти из полноэкранного режима": "Exit full screen",
   "Нажмите, чтобы выбрать траекторию. Во время движения Tab переключает траектории, Shift + Tab возвращает к предыдущей.": "Select a path. While the dot is moving, press Tab for the next path or Shift + Tab for the previous one.",
-  "Следите взглядом за шариком на экране. Настройте его скорость, размер и траекторию.": "Follow the moving ball on the screen. Adjust its speed, size and path.",
+  "Выберите одну из 11 траекторий, задайте удобную скорость и следите взглядом за шариком.": "Choose one of 11 paths, set a comfortable speed and follow the ball with your eyes.",
   "Настройте движение в своём темпе": "Set your own pace",
   "Выберите траекторию": "Choose a path",
   "Шарик может двигаться из стороны в сторону, по диагонали, по кругу или восьмёркой. Всего 11 вариантов.": "Move the ball side to side, diagonally, in a circle or in a figure eight. There are 11 paths in all.",

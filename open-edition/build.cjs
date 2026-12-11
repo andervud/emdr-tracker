@@ -26,7 +26,7 @@ const controls = renderToStaticMarkup(react.createElement(mod.exports.default, {
 const supportUrl = 'https://t.me/emdr_tracker/2';
 const supportLink = `<a class="ed-support" data-support-link href="${supportUrl}" target="_blank" rel="noopener noreferrer">Поддержать проект</a>`;
 const heading = 'Тренажёр движений глаз';
-const sub = 'Следите взглядом за шариком на экране. Настройте его скорость, размер и траекторию.';
+const sub = 'Выберите одну из 11 траекторий, задайте удобную скорость и следите взглядом за шариком.';
 const languages = '<span class="edition-languages"><button type="button" lang="ru" data-language="ru" aria-label="Русский">RU</button><button type="button" lang="en" data-language="en" aria-label="English">EN</button></span>';
 const home = `<div class="ed-page" id="home">
 <a class="ed-skip" href="#main">К содержанию</a>
@@ -204,7 +204,7 @@ function require(id){if(cache[id])return cache[id].exports;if(!Object.hasOwn(ent
     const csp="default-src 'none'; script-src 'sha256-"+hash(script)+"'; script-src-attr 'none'; style-src 'unsafe-inline'; style-src-elem 'sha256-"+hash(css)+"'; style-src-attr 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'";
     const notice=read(path.join(__dirname,'../licenses/react-LICENSE.txt'));
     assert.ok(!notice.includes('-->'));
-    const html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>EMDR Tracker</title><style>'+css+'</style></head><body>'+home+markup+'<script>'+script+'</script><!--\nReact / React DOM used to generate static markup (no React runtime shipped).\n'+notice+'\n--></body></html>';
+    const html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Тренажёр движений глаз | EMDR Tracker</title><meta name="description" content="Бесплатный онлайн-тренажёр движений глаз. Выберите одну из 11 траекторий, настройте скорость и следите взглядом за шариком. Без установки и регистрации."><style>'+css+'</style></head><body>'+home+markup+'<script>'+script+'</script><!--\nReact / React DOM used to generate static markup (no React runtime shipped).\n'+notice+'\n--></body></html>';
     const out=path.join(__dirname,'dist');
     fs.mkdirSync(out,{recursive:true});
     fs.writeFileSync(path.join(out,'index.html'),html);
