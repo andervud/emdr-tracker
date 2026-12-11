@@ -37,6 +37,16 @@ const file = process.env.EMDR_TEST_URL || pathToFileURL(path.resolve(__dirname,'
       assert.ok(await p.locator('#screenAdvice').evaluate(el=>{const a=el.getBoundingClientRect(),b=document.querySelector('#launchTrainer').getBoundingClientRect();return a.top>b.bottom&&a.left>=0&&a.right<=innerWidth;}));
       await p.locator('#previewButton').click();
       assert.equal(await p.locator('#previewDot').getAttribute('data-playing'),'true');
+      for (const i of [1,2,0]) {
+        const choice = p.locator('[data-path="'+i+'"]');
+        await choice.click();
+        assert.equal(await choice.getAttribute('aria-pressed'),'true');
+        await p.waitForFunction(()=>Math.abs(document.querySelector('#previewDot').cx.baseVal.value-300)>10);
+      }
+      await p.locator('#previewButton').click();
+      const pausedX = await p.locator('#previewDot').getAttribute('cx');
+      await p.waitForTimeout(100);
+      assert.equal(await p.locator('#previewDot').getAttribute('cx'),pausedX);
       await p.locator('#launchTrainer').click();
       await p.waitForFunction(()=>document.body.classList.contains('isAppOpen'));
       assert.equal(await p.locator('.dirBtn:enabled').count(),11);
@@ -100,9 +110,11 @@ const file = process.env.EMDR_TEST_URL || pathToFileURL(path.resolve(__dirname,'
       assert.equal(await p.locator('#home').isVisible(),true);
       await p.locator('#launchTrainer').click();
       assert.equal(await p.locator('#app').getAttribute('inert'),null);
+      await p.locator('#btnThemeToggle').click();
       await p.reload();
       assert.equal(await p.locator('html').getAttribute('lang'),target);
       await p.locator('#launchTrainer').click();
+      assert.ok(await p.locator('body.theme-light').count(),'Light theme survives reopening');
       assert.equal(await p.locator('.dirBtn[aria-pressed="true"]').count(),2,'Manual selection survives reload');
       assert.deepEqual(requests,[]);
       assert.deepEqual(errors,[]);

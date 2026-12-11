@@ -38,7 +38,31 @@ for(const el of document.querySelectorAll('[title],[aria-label],[placeholder]'))
 }
 const preview = $('previewDot'), playButton = $('previewButton');
 let playing = false, reopenTrainer;
+const guide = $('guide');
+const paths = ['M55 185H545','M65 85L535 285','M300 185C-10 -90 -10 460 300 185S610 460 300 185'];
+let frame, lastTime, elapsed = 0, pathIndex = 0;
+function drawPreview(now) {
+  if (lastTime !== undefined) elapsed += now - lastTime;
+  lastTime = now;
+  const phase = elapsed * Math.PI / 2000;
+  const fraction = pathIndex === 2 ? (elapsed % 6000) / 6000 : (1 + Math.sin(phase)) / 2;
+  const point = guide.getPointAtLength(guide.getTotalLength() * fraction);
+  preview.setAttribute('cx',point.x);
+  preview.setAttribute('cy',point.y);
+  if (playing) frame = requestAnimationFrame(drawPreview);
+}
+const choices = document.querySelectorAll('[data-path]');
+for (const choice of choices) choice.addEventListener('click',()=>{
+  for (const button of choices) button.setAttribute('aria-pressed',String(button === choice));
+  pathIndex = Number(choice.dataset.path);
+  guide.setAttribute('d',paths[pathIndex]);
+  elapsed = 0;
+  updatePreview();
+});
 function updatePreview() {
+  cancelAnimationFrame(frame);
+  lastTime = undefined;
+  if (!$('home').hidden) drawPreview(performance.now());
   preview.dataset.playing = String(playing);
   playButton.textContent = tr(playing ? 'Остановить пример' : 'Запустить пример');
   playButton.setAttribute('aria-pressed',String(playing));
@@ -69,7 +93,12 @@ $('launchTrainer').addEventListener('click',()=>{
   $('app').removeAttribute('aria-hidden');
   if(reopenTrainer) reopenTrainer();
   else {
-    $('btnThemeToggle').addEventListener('click',()=>document.body.classList.toggle('theme-light'));
+    const themeKey = 'emdr.open.theme';
+    try {document.body.classList.toggle('theme-light',localStorage.getItem(themeKey)==='light');} catch {}
+    $('btnThemeToggle').addEventListener('click',()=>{
+      const light = document.body.classList.toggle('theme-light');
+      try {localStorage.setItem(themeKey,light?'light':'dark');} catch {}
+    });
     reopenTrainer=initTrainer({tr,onClose(){
       $('app').inert=true;
       $('app').setAttribute('aria-hidden','true');

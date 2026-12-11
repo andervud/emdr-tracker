@@ -30,10 +30,41 @@ const sub = 'Следите взглядом за шариком на экран
 const languages = '<span class="edition-languages"><button type="button" lang="ru" data-language="ru" aria-label="Русский">RU</button><button type="button" lang="en" data-language="en" aria-label="English">EN</button></span>';
 const home = `<div class="ed-page" id="home">
 <a class="ed-skip" href="#main">К содержанию</a>
-<header class="ed-header"><div class="ed-headerInner"><a class="ed-brand" href="#home"><svg viewBox="0 0 32 20" fill="none" width="32" height="20" aria-hidden="true"><path d="M2 10h28" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="10" r="5" fill="currentColor"/></svg>EMDR Tracker</a><nav class="ed-nav" aria-label="На этой странице"><a href="#features">Возможности</a><a href="#method">О методе</a></nav><div class="ed-auth">${languages}</div></div></header>
+<header class="ed-header"><div class="ed-headerInner"><a class="ed-brand" href="#home"><svg viewBox="0 0 40 32" width="40" height="32" fill="none" aria-hidden="true"><path d="M2 16Q20 -8 38 16Q20 40 2 16Z" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="16" r="6" fill="#df5634"/></svg>EMDR Tracker</a><nav class="ed-nav" aria-label="На этой странице"><a href="#features">Возможности</a><a href="#method">О методе</a><a href="#faq">Частые вопросы</a></nav><div class="ed-auth">${languages}</div></div></header>
 <main class="ed-container" id="main">
-<section class="ed-hero"><div class="ed-intro"><h1>${heading}</h1><p class="ed-lead">${sub}</p><div class="ed-actions"><button class="ed-primary" id="launchTrainer" type="button">Запустить тренажёр</button><p>Бесплатно, без регистрации</p><p class="ed-screenAdvice" id="screenAdvice">На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.</p></div></div>
-<div class="ed-preview"><div class="ed-previewHeader"><span class="ed-previewTitle">Пример движения</span></div><div class="ed-previewField"><svg viewBox="0 0 500 174" aria-hidden="true"><path class="ed-guide" d="M39 87 H461"/><path class="ed-measure" d="M39 78 V96 M250 81 V93 M461 78 V96"/><circle class="ed-marker" id="previewDot" cx="250" cy="87" r="13"/></svg></div><div class="ed-previewFooter"><span>Горизонтальная траектория</span><button class="ed-previewButton" id="previewButton" type="button">Запустить пример</button></div></div></section>
+<section class="ed-hero"><div class="ed-intro"><h1>${heading}</h1><p class="ed-lead">${sub}</p><div class="ed-actions"><button class="ed-primary" id="launchTrainer" type="button">Запустить тренажёр</button><p>Бесплатно, без регистрации</p></div></div>
+<div class="ed-preview">
+  <svg class="ed-scene" viewBox="0 0 600 370" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a7cecb"/><stop offset=".66" stop-color="#ffebc8"/><stop offset="1" stop-color="#f7c398"/></linearGradient>
+      <linearGradient id="water" x2="0" y2="1"><stop stop-color="#ebd8b7"/><stop offset="1" stop-color="#80b4ae"/></linearGradient>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+    </defs>
+    <rect width="600" height="370" fill="url(#sky)"/>
+    <circle cx="421" cy="111" r="49" fill="#fffae2"/>
+    <path d="M0 130Q71 121 160 190T374 195T600 100V300H0" fill="#9cbbb1"/>
+    <path d="M0 91C98 101 128 218 302 230S502 133 600 153V304H0" fill="#679993"/>
+    <path d="M0 166C129 180 172 259 369 263Q509 252 600 180V300H0" fill="#397571"/>
+    <path d="M0 215Q174 287 348 278T600 215V300H0" fill="#205653"/>
+    <rect y="283" width="600" height="87" fill="url(#water)"/>
+    <path d="M350 288h134m-116 7h90m-52 9h72m-114 10h72m-39 9h42m-35 13h35" stroke="#fff3d0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 253Q90 284 246 294L0 307M600 262L482 293L600 296M0 336Q83 341 142 370H0M600 312Q455 335 383 370H600" fill="#133f40"/>
+    <path d="M145 91q8 -1 13 6q4 -10 14 -12m17 -18q6 0 10 5q3 -7 10 -8m-91 7q6 0 9 4q3 -6 9 -7" fill="none" stroke="#285351" stroke-width="2" stroke-linecap="round"/>
+    <rect width="600" height="370" filter="url(#grain)" opacity=".13"/>
+    <path id="guide" d="M55 185H545" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 7"/>
+    <circle id="previewDot" cx="300" cy="185" r="17" stroke="white" stroke-width="4" fill="#e74d23"/>
+  </svg>
+  <div class="ed-previewFooter">
+    <div class="ed-paths" role="group" aria-label="Пример движения">
+    ${['M2 12H30','M5 5L27 19','M16 12C-2 -12 -2 36 16 12S34 36 16 12'].map((icon,i)=>{
+      const name=['Горизонтальная траектория','Диагональ','Восьмёрка'][i];
+      return `<button type="button" title="${name}" aria-label="${name}" aria-pressed="${i===0}" data-path="${i}"><svg width="32" height="24" aria-hidden="true"><path d="${icon}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+    }).join('')}
+    </div>
+    <button class="ed-previewButton" id="previewButton" type="button">Запустить пример</button>
+  </div>
+</div></section>
+<div class="ed-advice"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><p class="ed-screenAdvice" id="screenAdvice">На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.</p></div>
 <section class="ed-section" id="features"><div class="ed-sectionIntro"><h2>Настройте движение в своём темпе</h2></div><dl class="ed-controls">
 <div class="ed-control"><dt>Выберите траекторию</dt><dd>Шарик может двигаться из стороны в сторону, по диагонали, по кругу или восьмёркой. Всего 11 вариантов.</dd></div>
 <div class="ed-control"><dt>Настройте скорость и внешний вид</dt><dd>Измените скорость, размер и цвет шарика, подберите фон. Если нужно, включите короткую паузу у края экрана.</dd></div>
@@ -43,7 +74,7 @@ const home = `<div class="ed-page" id="home">
 <p>В лабораторных экспериментах движения глаз во время воспоминания о неприятном событии иногда снижали субъективную яркость и эмоциональность воспоминания. Это не означает, что одно только слежение за точкой лечит ПТСР.</p>
 <p>Тренажёр помогает задать ритм движения глаз. Можно познакомиться с этим элементом метода или использовать приложение во время сессии со специалистом.</p>
 <ul class="ed-sources"><li><a class="ed-source" href="https://pubmed.ncbi.nlm.nih.gov/38300721/">Исследование движений глаз и воспоминаний</a></li><li><a class="ed-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12514334/">Систематический обзор EMDR при ПТСР</a></li><li><a class="ed-source" href="https://www.nice.org.uk/guidance/ng116/chapter/Recommendations#psychological-interventions-for-adults">Клинические рекомендации NICE по ПТСР</a></li></ul></div></section>
-<section class="ed-section"><div class="ed-sectionIntro"><h2>Частые вопросы</h2></div><div class="ed-questions"><details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.</p></details><details><summary>Как остановить движение?</summary><p>Нажмите кнопку «Пауза» на экране или пробел на клавиатуре.</p></details></div></section>
+<section class="ed-section" id="faq"><div class="ed-sectionIntro"><h2>Частые вопросы</h2></div><div class="ed-questions"><details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.</p></details><details><summary>Как остановить движение?</summary><p>Нажмите кнопку «Пауза» на экране или пробел на клавиатуре.</p></details></div></section>
 <section class="ed-section" id="about"><div class="ed-sectionIntro"><h2>О проекте</h2></div><div class="ed-aboutBody"><p>Все возможности тренажёра бесплатны. Поддержка в Telegram добровольная и не влияет на доступ.</p><p>${supportLink}</p></div></section>
 </main><footer class="ed-footer"><div class="ed-footerInner"><span>EMDR Tracker</span>${supportLink}</div></footer></div>`;
 const markup = controls.replace('id="app"', 'id="app" inert aria-hidden="true"')
@@ -57,7 +88,7 @@ const markup = controls.replace('id="app"', 'id="app" inert aria-hidden="true"')
   </div>`)
   .replace('class="drawerHint" id="fsNote"', 'class="drawerHint" id="fsNote" hidden');
 const legacyCss = readWeb('app/trainer/legacy.css').replace(/^@import[^\n]*\n/m, '');
-const landingCss = readWeb('app/landing.module.css').replace(/\.([a-zA-Z][\w-]*)/g, '.ed-$1');
+const landingCss = readWeb('app/landing.module.css');
 const extraCss = read(path.join(__dirname, 'edition.css'));
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'emdr-open-'));
 async function main(){

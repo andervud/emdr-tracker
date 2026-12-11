@@ -8,7 +8,7 @@
 
 ## Использование
 
-Откройте сайт и нажмите «Запустить тренажёр». Настройте траекторию, скорость, размер и цвет шарика, звук и число повторов. Для полного экрана нажмите значок рядом с кнопкой «Начать». Пауза доступна на экране и по клавише пробела. Смартфоны поддерживаются: рекомендация о большем экране касается удобства просмотра.
+На главной можно попробовать три траектории и поставить пример на паузу. Для доступа ко всем 11 траекториям нажмите «Запустить тренажёр». Настройте траекторию, скорость, размер и цвет шарика, звук и число повторов. Для полного экрана нажмите значок рядом с кнопкой «Начать». Пауза доступна на экране и по клавише пробела. Смартфоны поддерживаются: рекомендация о большем экране касается удобства просмотра.
 
 ## Скриншоты
 
@@ -22,7 +22,7 @@
 
 You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.
 
-A visual stimulation tool with Russian and English interfaces and 11 motion paths. Open the website and select **Open trainer**. Adjust the path, speed, ball size and colours, sound and repetitions. Use the full-screen icon next to **Start** for a larger view. Select **Pause** or press Space at any time. Phones remain supported; the larger-screen advice is about viewing comfort. This tool is not a substitute for therapy.
+A visual stimulation tool with Russian and English interfaces and 11 motion paths. Preview three paths on the home page. To use all 11 paths, select **Open trainer**. Adjust the path, speed, ball size and colours, sound and repetitions. Use the full-screen icon next to **Start** for a larger view. Select **Pause** or press Space at any time. Phones remain supported; the larger-screen advice is about viewing comfort. This tool is not a substitute for therapy.
 
 ## Поддержка / Support
 

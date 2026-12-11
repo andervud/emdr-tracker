@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bPPoL1JAy32DdsRtQM9MQsdjnrx8hEbLFMjxx9CEL0c='; script-src-attr 'none'; style-src 'unsafe-inline'; style-src-elem 'sha256-a9M8hDpAiZuuF7Abh86P0dhYqzlsKl28D80CJFLLcNc='; style-src-attr 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>EMDR Tracker</title><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b7Ea14lAgXb7Fg8bFHdHE+hmBebpkOu9RZKC/onAIyI='; script-src-attr 'none'; style-src 'unsafe-inline'; style-src-elem 'sha256-KTIbzNI4Csr09X7sTteqSiSsBQ9Am5xH4Mzu9yGAlyQ='; style-src-attr 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>EMDR Tracker</title><style>
 :root {
   --bg: #020617;
   /* slate-950 */
@@ -2013,150 +2013,105 @@ body.theme-light .drawer {
   background: var(--d-surface-hover) !important;
 }
 
+body {background:#faf9f3}
 .ed-page {
-  --paper: #f7f5f9;
-  --ink: #211a2d;
-  --secondary: #544c60;
-  --line: #dcd5e3;
-  --plum: #4a316b;
-  --field: #252033;
-  --signal: #e4d1ff;
-  --outer: clamp(20px, 5vw, 76px);
-  --width: 1272px;
-  min-height: 100svh;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
+  --ink:#103b36;
+  --muted:#46615b;
+  --line:#d4ded6;
+  --accent:#116351;
+  color:var(--ink);
+  background:#faf9f3;
+  font:16px/1.55 "Avenir Next",system-ui,sans-serif;
+  letter-spacing:-.012em;
+  min-height:100%;
 }
-.ed-page :focus-visible { outline: 2px solid #7653a7; outline-offset: 4px; }
-.ed-skip { position: absolute; top: 10px; left: 12px; z-index: 2; padding: 10px; background: var(--paper); transform: translateY(-160%); }
-.ed-skip:focus { transform: none; }
-.ed-container, .ed-headerInner, .ed-footerInner {
-  width: min(var(--width), calc(100% - var(--outer) * 2));
-  margin-inline: auto;
+.ed-page :where(p,h1,h2,dd,dl,ul) {margin:0}
+.ed-page a {color:inherit;text-underline-offset:4px}
+.ed-page button {border:0;background:none;color:inherit;cursor:pointer;font:inherit;font-weight:600;padding:0}
+.ed-page :focus-visible {outline:3px solid #cc522c;outline-offset:3px}
+.ed-page :where(button,a,summary):hover {color:#a93818}
+.ed-skip {position:absolute;top:-100px}
+.ed-skip:focus {top:0;background:white;z-index:1}
+.ed-headerInner,.ed-container,.ed-footerInner {width:min(1180px,90%);margin:auto}
+.ed-headerInner,.ed-footerInner,.ed-brand,.ed-nav,.ed-actions,.ed-previewFooter,.ed-paths,.ed-advice,.edition-languages {
+  display:flex;align-items:center;gap:12px
 }
-.ed-header { border-bottom: 1px solid var(--line); }
-.ed-headerInner { min-height: 76px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
-.ed-brand { display: flex; width: fit-content; align-items: center; gap: 10px; font-size: 17px; font-weight: 750; letter-spacing: -.025em; white-space: nowrap; }
-.ed-brand svg { color: var(--plum); flex: none; }
-.ed-nav { display: flex; gap: 30px; }
-.ed-nav a, .ed-auth a, .ed-brand, .ed-footer a { display: inline-flex; min-height: 44px; align-items: center; }
-.ed-nav a, .ed-auth a, .ed-footer a { font-size: 14px; color: var(--secondary); }
-.ed-nav a:hover, .ed-auth a:hover, .ed-footer a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
-.ed-auth { justify-self: end; min-width: 0; max-width: 100%; }
-.ed-auth a { display: block; overflow: hidden; max-width: min(185px, 32vw); padding-block: 11px; text-overflow: ellipsis; white-space: nowrap; }
-
-.ed-hero { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: clamp(32px, 5.4vw, 84px); align-items: center; padding: clamp(58px, 8.5vw, 124px) 0 clamp(58px, 8vw, 112px); }
-.ed-intro h1 { margin: 0; font-size: clamp(45px, 5.25vw, 82px); line-height: 1.005; font-weight: 710; letter-spacing: -.064em; text-wrap: balance; }
-.ed-lead { max-width: 37ch; margin-top: 23px; color: var(--secondary); font-size: clamp(17px, 1.45vw, 21px); line-height: 1.55; }
-.ed-actions { display: grid; justify-items: start; gap: 11px; margin-top: 29px; }
-.ed-actions p { font-size: 13px; color: var(--secondary); }
-.ed-primary {
-  display: inline-flex; align-items: center; justify-content: center; gap: 17px;
-  min-height: 52px; max-width: 100%; padding: 11px 17px 11px 20px; border-radius: 7px;
-  background: var(--plum); color: #fff; font-weight: 680; font-size: 15px;
-}
-.ed-primary svg { flex: none; }
-.ed-primary:hover { background: #35204e; }
-.ed-preview { overflow: hidden; border-radius: 14px; padding: 0 clamp(15px, 2vw, 29px); background: var(--field); color: #fff; }
-.ed-previewHeader, .ed-previewFooter { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 61px; }
-.ed-previewHeader { border-bottom: 1px solid #504761; }
-.ed-previewFooter { border-top: 1px solid #504761; }
-.ed-previewTitle { font-size: 14px; font-weight: 660; }
-.ed-previewState, .ed-previewFooter > span { color: #d2c8e0; font-size: 13px; }
-.ed-previewState { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.ed-previewState > span { width: 7px; height: 7px; border: 1px solid #b9a9cb; border-radius: 50%; }
-.ed-previewState > span[data-playing="true"] { border-color: var(--signal); background: var(--signal); }
-.ed-previewField { width: 100%; min-height: 174px; display: grid; align-items: center; }
-.ed-previewField svg { width: 100%; height: auto; display: block; }
-.ed-measure { stroke: #9889aa; stroke-width: 1; fill: none; }
-.ed-guide { stroke: #6f5f83; stroke-width: 1; fill: none; }
-.ed-marker { fill: var(--signal); animation: glide 3.6s linear infinite; animation-play-state: paused; }
-.ed-marker[data-playing="true"] { animation-play-state: running; }
-@keyframes glide { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(204px); } 75% { transform: translateX(-204px); } }
-.ed-previewButton { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 9px; color: #f0e2ff; cursor: pointer; font-size: 14px; font-weight: 660; white-space: nowrap; }
-.ed-previewButton:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ed-previewButton:focus-visible { outline-color: #e4d1ff; outline-offset: 0; }
-
-.ed-section, .ed-method { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(24px, 5.7vw, 88px); padding: clamp(34px, 5vw, 68px) 0; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
-.ed-sectionIntro h2 { font-size: clamp(29px, 3.1vw, 46px); line-height: 1.06; letter-spacing: -.052em; font-weight: 670; }
-.ed-sectionIntro p { max-width: 33ch; margin-top: 13px; color: var(--secondary); }
-.ed-control { display: grid; grid-template-columns: minmax(0, .64fr) minmax(0, 1.36fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
-.ed-control:first-child { padding-top: 2px; }
-.ed-control:last-child { padding-bottom: 0; border-bottom: 0; }
-.ed-control dt { font-weight: 690; }
-.ed-control dd { color: var(--secondary); }
-.ed-methodBody > p + p { margin-top: 14px; }
-.ed-methodBody p { max-width: 61ch; color: var(--secondary); }
-.ed-methodBody strong { color: var(--ink); }
-.ed-sources { margin-top: 12px; list-style: none; }
-.ed-source { display: inline-flex; min-height: 44px; gap: 6px; align-items: center; color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
-.ed-source svg { flex: none; }
-.ed-questions details { border-bottom: 1px solid var(--line); }
-.ed-questions summary { display: flex; min-height: 52px; padding-block: 12px; gap: 14px; align-items: center; justify-content: space-between; font-weight: 670; list-style: none; cursor: pointer; }
-.ed-questions summary:hover { color: var(--plum); }
-.ed-questions summary::-webkit-details-marker { display: none; }
-.ed-questions summary svg { color: var(--plum); flex: none; }
-.ed-questions details[open] svg { transform: rotate(45deg); }
-.ed-questions details p { padding: 0 22px 15px 0; color: var(--secondary); max-width: 63ch; }
-.ed-footer { border-top: 1px solid var(--line); color: var(--secondary); }
-.ed-footerInner { min-height: 85px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 14px; }
-.ed-footer a { gap: 6px; }
-.ed-up { transform: rotate(180deg); }
-
-@media (max-width: 820px) {
-  .ed-hero { grid-template-columns: 1fr; padding-top: 52px; }
-  .ed-intro h1 { font-size: clamp(42px, 8.5vw, 65px); max-width: 14ch; text-wrap: initial; }
-  .ed-titleBreak { display: none; }
-  .ed-section, .ed-method { grid-template-columns: 1fr; }
-  .ed-sectionIntro p { max-width: 47ch; }
-}
-@media (max-width: 540px) {
-  .ed-headerInner { min-height: 60px; grid-template-columns: 1fr auto; }
-  .ed-nav { display: none; }
-  .ed-hero { padding: 39px 0 44px; gap: 29px; }
-  .ed-lead { margin-top: 15px; }
-  .ed-actions { margin-top: 23px; }
-  .ed-previewHeader, .ed-previewFooter { min-height: 54px; }
-  .ed-previewField { min-height: 155px; }
-  .ed-control { grid-template-columns: 1fr; gap: 3px; }
-}
-@media (max-width: 340px) {
-  .ed-intro h1 { font-size: 36px; }
-  .ed-previewTitle, .ed-previewFooter > span { font-size: 12px; }
-  .ed-previewState { font-size: 12px; }
-  .ed-previewButton { padding-inline: 5px; }
-}
-
-.ed-page { --font-sans:system-ui; }
-.ed-page :where(p,h2,dd,dl,ul) {margin:0}
-.ed-page button {font:inherit}
-.ed-page button.ed-primary {font-weight:680;cursor:pointer;border:0}
-.ed-page .ed-previewButton {border:0;background:transparent}
-.ed-page a {color:inherit}
-.ed-page .ed-source {color:var(--plum)}
-.ed-page .ed-brand,.ed-page .ed-nav a {text-decoration:none}
-.ed-page .ed-sources {padding:0;margin-top:12px}
-.ed-questions summary::after {content:"+";font-size:1.5em;color:var(--plum)}
+.ed-headerInner,.ed-footerInner,.ed-previewFooter {justify-content:space-between}
+.ed-headerInner {min-height:88px;border-bottom:1px solid var(--line)}
+.ed-brand,.ed-nav a {text-decoration:none}
+.ed-brand {font-size:21px;font-weight:700;letter-spacing:-.045em;gap:9px}
+.ed-nav {gap:34px;font-size:15px;font-weight:550}
+.edition-languages {gap:2px}
+.ed-page .edition-languages {padding:3px;border:1px solid var(--line);border-radius:24px}
+.ed-page .edition-languages button {font-size:13px;width:43px;height:34px;border-radius:18px}
+.ed-page .edition-languages button[aria-pressed=true],.ed-page .ed-primary {color:white;background:var(--accent)}
+.ed-hero {display:grid;grid-template-columns:1fr 1.12fr;gap:5%;align-items:center;padding:clamp(45px,6vw,90px) 0 50px}
+.ed-intro h1,.ed-sectionIntro h2 {font:normal clamp(46px,5.1vw,76px)/1.01 Georgia,"Times New Roman",serif;letter-spacing:-.038em;text-wrap:balance}
+.ed-lead {font-size:clamp(17px,1.5vw,21px);color:var(--muted);max-width:40ch;margin:26px 0 34px}
+.ed-actions {flex-wrap:wrap;gap:14px 20px;font-size:14px;color:var(--muted)}
+.ed-page .ed-primary {display:flex;align-items:center;gap:23px;padding:16px 25px;font-size:17px;border-radius:40px;transition:background .2s}
+.ed-primary::after {content:"→";font:24px/1 system-ui}
+.ed-page .ed-primary:hover {background:#093d35}
+.ed-preview {border-radius:28px;background:white;box-shadow:0 14px 38px #103b3610,0 0 0 1px #103b3610;overflow:hidden}
+.ed-scene {display:block;width:100%}
+.ed-previewFooter {padding:15px 22px;gap:6px;flex-wrap:wrap}
+.ed-paths {gap:4px}
+.ed-paths button {display:grid;place-items:center;width:46px;height:42px;border-radius:12px}
+.ed-paths button[aria-pressed=true] {background:#daeee5;color:#0a594b}
+.ed-previewButton {display:flex;gap:10px;align-items:center;min-height:44px}
+.ed-previewButton::before {content:"";border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
+.ed-previewButton[aria-pressed=true]::before {border:solid currentColor;border-width:0 4px;height:14px;width:4px}
+.ed-advice {gap:18px;background:#eef1e8;padding:19px 26px;border-radius:16px;color:var(--muted);font-size:15px}
+.ed-advice svg {flex:none}
+.ed-section,.ed-method {padding:70px 0}
+.ed-sectionIntro h2 {font-size:clamp(36px,3.7vw,54px);line-height:1.1}
+.ed-controls {display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:36px;counter-reset:step}
+.ed-control {border-top:1px solid var(--line);padding-top:22px}
+.ed-control::before {counter-increment:step;content:"0" counter(step);font:italic 26px Georgia;color:#ac4124}
+.ed-control dt {margin:14px 0 8px;font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.03em}
+.ed-control dd,.ed-methodBody,.ed-questions p,.ed-aboutBody {color:var(--muted)}
+.ed-method,#faq,#about {border-top:1px solid var(--line);display:grid;grid-template-columns:35% 1fr;gap:9%}
+.ed-methodBody,.ed-aboutBody,.ed-questions {display:grid;gap:17px}
+.ed-sources {list-style:none;padding:0;font-size:15px;line-height:2}
+.ed-questions summary {cursor:pointer;display:flex;justify-content:space-between;gap:15px;font-size:19px;font-weight:600}
+.ed-questions summary::-webkit-details-marker {display:none}
+.ed-questions summary::after {content:"+"}
 .ed-questions details[open] summary::after {content:"−"}
-.ed-previewFooter {flex-wrap:wrap}
-.ed-auth {overflow:visible}
-.ed-brand {min-width:0}
-.ed-brand svg {width:26px}
-.ed-headerInner {gap:12px}
-.ed-intro h1 {overflow-wrap:normal}
-.ed-page noscript {display:block}
+.ed-questions details {border-bottom:1px solid var(--line);padding-bottom:16px}
+.ed-questions p {padding-top:12px}
+.ed-footer {background:var(--ink);color:white}
+.ed-footerInner {padding:32px 0;font-weight:600}
+.ed-footer a:hover {color:#ffc4aa}
+@media(max-width:900px){
+  .ed-nav {display:none}
+  .ed-previewFooter {padding:10px;font-size:14px}
+  .ed-paths button {width:38px}
+}
+@media(max-width:760px){
+  .ed-headerInner {min-height:70px}
+  .ed-brand {font-size:18px;gap:6px}
+  .ed-brand svg {width:31px}
+  .ed-hero,.ed-controls,.ed-method,#faq,#about {grid-template-columns:1fr;gap:28px}
+  .ed-hero,.ed-section,.ed-method {padding:36px 0}
+  .ed-intro h1 {font-size:clamp(39px,10.6vw,62px)}
+  .ed-lead {margin:16px 0 22px}
+  .ed-actions {gap:10px 18px}
+  .ed-preview {border-radius:20px}
+  .ed-advice {align-items:start;font-size:14px;padding:16px;gap:12px}
+  .ed-footerInner {flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .ed-previewFooter {font-size:12px}
+  .ed-paths {gap:0}
+  .ed-paths button {width:36px}
+  .ed-previewButton {gap:5px}
+}
+
 .ed-page[hidden],.app[inert] {display:none!important}
-.ed-page .edition-languages {display:flex;gap:4px;color:#4a316b}
-.edition-languages {display:inline-flex;gap:3px;white-space:nowrap;align-items:center;color:inherit}
-.edition-languages button {border:1px solid currentColor;border-radius:6px;min-width:34px;min-height:36px;padding:2px 4px;background:transparent;color:inherit;font:600 12px system-ui;cursor:pointer}
-.edition-languages button[aria-pressed="true"] {background:#4a316b;color:white;border-color:#967db6}
 body.isRunning #btnToggle {display:inline-flex;pointer-events:auto}
 body.isRunning #btnBack {display:none}
 .drawerHeaderActions {flex-wrap:wrap}
-.app :focus-visible {outline:2px solid #ba8df1;outline-offset:3px}
+.app :focus-visible {outline:2px solid #419e8c;outline-offset:3px}
 @media (max-width:380px){.ed-brand{font-size:15px}.ed-headerInner{gap:7px}.drawerHeaderActions{gap:3px}.drawerHeaderActions .iconBtnWide{font-size:12px}}
 #drawerStart {width:100%;margin-bottom:10px;justify-content:center}
 body.isRunning .hud {z-index:4}
@@ -2165,14 +2120,16 @@ body.isRunning #reopenSettings, body.isDrawerOpen #reopenSettings {display:none}
 
 /* Paused controls: one stable toolbar, one primary action. */
 .drawer {
-  --panel-accent: #d7bcf6;
-  --panel-accent-ink: #2d1848;
-  --panel-selected: #3a2a4b;
+  --d-bg:#102826; --d-muted:#b6cdc7; --d-accent:#93e1ca; --d-accent-rgb:147,225,202;
+  --panel-accent: #93e1ca;
+  --panel-accent-ink: #102f2b;
+  --panel-selected: #25534a;
 }
 body.theme-light .drawer {
-  --panel-accent: #54367a;
+  --d-bg:#fafaf6; --d-muted:#526862; --d-accent:#146354; --d-accent-rgb:20,99,84;
+  --panel-accent: #146354;
   --panel-accent-ink: #fff;
-  --panel-selected: #e8ddf5;
+  --panel-selected: #ceeae0;
 }
 .drawer .drawerHeader {gap:6px;min-height:64px;padding-block:calc(env(safe-area-inset-top, 0px) + 7px) 7px}
 .drawer .drawerHeadText {display:flex;align-items:center;gap:7px;min-width:0}
@@ -2193,16 +2150,49 @@ body.theme-light .drawer {
 .panelOptions .edition-languages button[aria-pressed="true"] {background:var(--panel-selected);color:var(--d-text)}
 #soundTestStatus:empty {display:none}
 
-.ed-actions .ed-screenAdvice {max-width:48ch;font-size:14px;line-height:1.55;text-wrap:pretty}
-
-.ed-aboutBody {display:grid;gap:12px;max-width:62ch;font-size:15px;line-height:1.65;color:var(--secondary)}
-.ed-aboutBody .ed-support {color:var(--plum);text-underline-offset:3px}
+.panelOptions button {cursor:pointer;font-weight:600}
+.panelOptions .edition-languages button {background:transparent}
+.panelOptions .edition-languages button[aria-pressed=true] {background:var(--panel-accent);color:var(--panel-accent-ink)}
+.drawer input {accent-color:var(--d-accent)}
+.drawer .dirBtn[aria-pressed=true] {box-shadow:none!important}
+.drawer .dirBtn[aria-pressed=true] svg rect {fill:transparent!important}
+.drawer .dirBtn svg :is(line,path,circle) {stroke-width:2.5!important}
+.hud .hudBtnPrimary {background:#93e1ca;color:#102f2b;border-color:transparent}
+.hud .hudBtnPrimary:hover {background:#bbecde}
 </style></head><body><div class="ed-page" id="home">
 <a class="ed-skip" href="#main">К содержанию</a>
-<header class="ed-header"><div class="ed-headerInner"><a class="ed-brand" href="#home"><svg viewBox="0 0 32 20" fill="none" width="32" height="20" aria-hidden="true"><path d="M2 10h28" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="10" r="5" fill="currentColor"/></svg>EMDR Tracker</a><nav class="ed-nav" aria-label="На этой странице"><a href="#features">Возможности</a><a href="#method">О методе</a></nav><div class="ed-auth"><span class="edition-languages"><button type="button" lang="ru" data-language="ru" aria-label="Русский">RU</button><button type="button" lang="en" data-language="en" aria-label="English">EN</button></span></div></div></header>
+<header class="ed-header"><div class="ed-headerInner"><a class="ed-brand" href="#home"><svg viewBox="0 0 40 32" width="40" height="32" fill="none" aria-hidden="true"><path d="M2 16Q20 -8 38 16Q20 40 2 16Z" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="16" r="6" fill="#df5634"/></svg>EMDR Tracker</a><nav class="ed-nav" aria-label="На этой странице"><a href="#features">Возможности</a><a href="#method">О методе</a><a href="#faq">Частые вопросы</a></nav><div class="ed-auth"><span class="edition-languages"><button type="button" lang="ru" data-language="ru" aria-label="Русский">RU</button><button type="button" lang="en" data-language="en" aria-label="English">EN</button></span></div></div></header>
 <main class="ed-container" id="main">
-<section class="ed-hero"><div class="ed-intro"><h1>Тренажёр движений глаз</h1><p class="ed-lead">Следите взглядом за шариком на экране. Настройте его скорость, размер и траекторию.</p><div class="ed-actions"><button class="ed-primary" id="launchTrainer" type="button">Запустить тренажёр</button><p>Бесплатно, без регистрации</p><p class="ed-screenAdvice" id="screenAdvice">На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.</p></div></div>
-<div class="ed-preview"><div class="ed-previewHeader"><span class="ed-previewTitle">Пример движения</span></div><div class="ed-previewField"><svg viewBox="0 0 500 174" aria-hidden="true"><path class="ed-guide" d="M39 87 H461"/><path class="ed-measure" d="M39 78 V96 M250 81 V93 M461 78 V96"/><circle class="ed-marker" id="previewDot" cx="250" cy="87" r="13"/></svg></div><div class="ed-previewFooter"><span>Горизонтальная траектория</span><button class="ed-previewButton" id="previewButton" type="button">Запустить пример</button></div></div></section>
+<section class="ed-hero"><div class="ed-intro"><h1>Тренажёр движений глаз</h1><p class="ed-lead">Следите взглядом за шариком на экране. Настройте его скорость, размер и траекторию.</p><div class="ed-actions"><button class="ed-primary" id="launchTrainer" type="button">Запустить тренажёр</button><p>Бесплатно, без регистрации</p></div></div>
+<div class="ed-preview">
+  <svg class="ed-scene" viewBox="0 0 600 370" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a7cecb"/><stop offset=".66" stop-color="#ffebc8"/><stop offset="1" stop-color="#f7c398"/></linearGradient>
+      <linearGradient id="water" x2="0" y2="1"><stop stop-color="#ebd8b7"/><stop offset="1" stop-color="#80b4ae"/></linearGradient>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+    </defs>
+    <rect width="600" height="370" fill="url(#sky)"/>
+    <circle cx="421" cy="111" r="49" fill="#fffae2"/>
+    <path d="M0 130Q71 121 160 190T374 195T600 100V300H0" fill="#9cbbb1"/>
+    <path d="M0 91C98 101 128 218 302 230S502 133 600 153V304H0" fill="#679993"/>
+    <path d="M0 166C129 180 172 259 369 263Q509 252 600 180V300H0" fill="#397571"/>
+    <path d="M0 215Q174 287 348 278T600 215V300H0" fill="#205653"/>
+    <rect y="283" width="600" height="87" fill="url(#water)"/>
+    <path d="M350 288h134m-116 7h90m-52 9h72m-114 10h72m-39 9h42m-35 13h35" stroke="#fff3d0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 253Q90 284 246 294L0 307M600 262L482 293L600 296M0 336Q83 341 142 370H0M600 312Q455 335 383 370H600" fill="#133f40"/>
+    <path d="M145 91q8 -1 13 6q4 -10 14 -12m17 -18q6 0 10 5q3 -7 10 -8m-91 7q6 0 9 4q3 -6 9 -7" fill="none" stroke="#285351" stroke-width="2" stroke-linecap="round"/>
+    <rect width="600" height="370" filter="url(#grain)" opacity=".13"/>
+    <path id="guide" d="M55 185H545" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 7"/>
+    <circle id="previewDot" cx="300" cy="185" r="17" stroke="white" stroke-width="4" fill="#e74d23"/>
+  </svg>
+  <div class="ed-previewFooter">
+    <div class="ed-paths" role="group" aria-label="Пример движения">
+    <button type="button" title="Горизонтальная траектория" aria-label="Горизонтальная траектория" aria-pressed="true" data-path="0"><svg width="32" height="24" aria-hidden="true"><path d="M2 12H30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" title="Диагональ" aria-label="Диагональ" aria-pressed="false" data-path="1"><svg width="32" height="24" aria-hidden="true"><path d="M5 5L27 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" title="Восьмёрка" aria-label="Восьмёрка" aria-pressed="false" data-path="2"><svg width="32" height="24" aria-hidden="true"><path d="M16 12C-2 -12 -2 36 16 12S34 36 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <button class="ed-previewButton" id="previewButton" type="button">Запустить пример</button>
+  </div>
+</div></section>
+<div class="ed-advice"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><p class="ed-screenAdvice" id="screenAdvice">На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.</p></div>
 <section class="ed-section" id="features"><div class="ed-sectionIntro"><h2>Настройте движение в своём темпе</h2></div><dl class="ed-controls">
 <div class="ed-control"><dt>Выберите траекторию</dt><dd>Шарик может двигаться из стороны в сторону, по диагонали, по кругу или восьмёркой. Всего 11 вариантов.</dd></div>
 <div class="ed-control"><dt>Настройте скорость и внешний вид</dt><dd>Измените скорость, размер и цвет шарика, подберите фон. Если нужно, включите короткую паузу у края экрана.</dd></div>
@@ -2212,7 +2202,7 @@ body.theme-light .drawer {
 <p>В лабораторных экспериментах движения глаз во время воспоминания о неприятном событии иногда снижали субъективную яркость и эмоциональность воспоминания. Это не означает, что одно только слежение за точкой лечит ПТСР.</p>
 <p>Тренажёр помогает задать ритм движения глаз. Можно познакомиться с этим элементом метода или использовать приложение во время сессии со специалистом.</p>
 <ul class="ed-sources"><li><a class="ed-source" href="https://pubmed.ncbi.nlm.nih.gov/38300721/">Исследование движений глаз и воспоминаний</a></li><li><a class="ed-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12514334/">Систематический обзор EMDR при ПТСР</a></li><li><a class="ed-source" href="https://www.nice.org.uk/guidance/ng116/chapter/Recommendations#psychological-interventions-for-adults">Клинические рекомендации NICE по ПТСР</a></li></ul></div></section>
-<section class="ed-section"><div class="ed-sectionIntro"><h2>Частые вопросы</h2></div><div class="ed-questions"><details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.</p></details><details><summary>Как остановить движение?</summary><p>Нажмите кнопку «Пауза» на экране или пробел на клавиатуре.</p></details></div></section>
+<section class="ed-section" id="faq"><div class="ed-sectionIntro"><h2>Частые вопросы</h2></div><div class="ed-questions"><details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.</p></details><details><summary>Как остановить движение?</summary><p>Нажмите кнопку «Пауза» на экране или пробел на клавиатуре.</p></details></div></section>
 <section class="ed-section" id="about"><div class="ed-sectionIntro"><h2>О проекте</h2></div><div class="ed-aboutBody"><p>Все возможности тренажёра бесплатны. Поддержка в Telegram добровольная и не влияет на доступ.</p><p><a class="ed-support" data-support-link href="https://t.me/emdr_tracker/2" target="_blank" rel="noopener noreferrer">Поддержать проект</a></p></div></section>
 </main><footer class="ed-footer"><div class="ed-footerInner"><span>EMDR Tracker</span><a class="ed-support" data-support-link href="https://t.me/emdr_tracker/2" target="_blank" rel="noopener noreferrer">Поддержать проект</a></div></footer></div><div class="app" id="app" inert aria-hidden="true"><div class="stageWrap" id="stageWrap"><canvas id="stage" aria-label="Анимация движения шарика"></canvas><div class="pauseHint" id="pauseHint" aria-hidden="true">Пауза</div><div class="hud" aria-label="Управление"><button id="btnToggle" class="hudBtn hudBtnPrimary" type="button">Начать</button><button id="btnFullscreen" class="hudBtn" type="button">Полный экран</button><button id="reopenSettings" class="hudBtn" type="button">Настройки</button><div class="hudStatus" id="status" aria-live="polite"></div><button id="btnBack" class="hudBtn hudBtnBack" type="button" aria-label="Назад на лендинг">← Назад</button></div><div class="kbdHint" aria-hidden="true"><span class="kbd">Space</span> пробел/пауза · <span class="kbd">R</span> сброс · <span class="kbd">↑/↓</span> скорость · <span class="kbd">F</span> полный экран</div></div><div class="backdrop" id="backdrop" hidden=""></div><aside class="drawer" id="drawer" aria-label="Настройки" hidden=""><div class="drawerHeader"><div class="drawerHeadText"><button id="btnBackDrawer" class="iconBtn" type="button" aria-label="На главную" title="На главную"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 6-6 6 6 6M6 12h12"></path></svg></button><h2 class="drawerTitle">Настройки</h2></div><div class="drawerHeaderActions"><button id="btnThemeToggle" class="iconBtn" type="button" aria-label="Сменить тему" title="Сменить тему"><svg class="themeMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="themeSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button><button id="btnClose" class="iconBtn" type="button" aria-label="Скрыть настройки" title="Скрыть настройки"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"></path></svg></button></div></div><div class="drawerBody"><div class="panelLead">
     <div class="panelStartRow">
@@ -4526,7 +4516,36 @@ for (const el of document.querySelectorAll('[title],[aria-label],[placeholder]')
 }
 const preview = $('previewDot'), playButton = $('previewButton');
 let playing = false, reopenTrainer;
+const guide = $('guide');
+const paths = ['M55 185H545', 'M65 85L535 285', 'M300 185C-10 -90 -10 460 300 185S610 460 300 185'];
+let frame, lastTime, elapsed = 0, pathIndex = 0;
+function drawPreview(now) {
+    if (lastTime !== undefined)
+        elapsed += now - lastTime;
+    lastTime = now;
+    const phase = elapsed * Math.PI / 2000;
+    const fraction = pathIndex === 2 ? (elapsed % 6000) / 6000 : (1 + Math.sin(phase)) / 2;
+    const point = guide.getPointAtLength(guide.getTotalLength() * fraction);
+    preview.setAttribute('cx', point.x);
+    preview.setAttribute('cy', point.y);
+    if (playing)
+        frame = requestAnimationFrame(drawPreview);
+}
+const choices = document.querySelectorAll('[data-path]');
+for (const choice of choices)
+    choice.addEventListener('click', () => {
+        for (const button of choices)
+            button.setAttribute('aria-pressed', String(button === choice));
+        pathIndex = Number(choice.dataset.path);
+        guide.setAttribute('d', paths[pathIndex]);
+        elapsed = 0;
+        updatePreview();
+    });
 function updatePreview() {
+    cancelAnimationFrame(frame);
+    lastTime = undefined;
+    if (!$('home').hidden)
+        drawPreview(performance.now());
     preview.dataset.playing = String(playing);
     playButton.textContent = tr(playing ? 'Остановить пример' : 'Запустить пример');
     playButton.setAttribute('aria-pressed', String(playing));
@@ -4568,7 +4587,18 @@ $('launchTrainer').addEventListener('click', () => {
     if (reopenTrainer)
         reopenTrainer();
     else {
-        $('btnThemeToggle').addEventListener('click', () => document.body.classList.toggle('theme-light'));
+        const themeKey = 'emdr.open.theme';
+        try {
+            document.body.classList.toggle('theme-light', localStorage.getItem(themeKey) === 'light');
+        }
+        catch { }
+        $('btnThemeToggle').addEventListener('click', () => {
+            const light = document.body.classList.toggle('theme-light');
+            try {
+                localStorage.setItem(themeKey, light ? 'light' : 'dark');
+            }
+            catch { }
+        });
         reopenTrainer = (0, legacy_app_js_1.initTrainer)({ tr, onClose() {
                 $('app').inert = true;
                 $('app').setAttribute('aria-hidden', 'true');
@@ -4583,7 +4613,7 @@ applyLanguage();
 
 },
 "strings.json":function(require,module,exports){
-module.exports = {"К содержанию":"Skip to content","На этой странице":"On this page","Возможности":"Features","О методе":"About EMDR","Тренажёр движений глаз":"Eye movement trainer","Следите взглядом за точкой на экране. Настройте её скорость, размер и траекторию.":"Follow the dot on the screen. Adjust its speed, size and path.","Запустить тренажёр":"Open trainer","Бесплатно, без регистрации":"Free, no account needed","Пример движения":"Motion preview","Горизонтальная траектория":"Horizontal path","Запустить пример":"Play preview","Остановить пример":"Pause preview","Что можно настроить":"What you can adjust","Движение":"Motion","11 траекторий: линии, диагонали, дуги, круг и восьмёрка.":"11 paths: straight lines, diagonals, arcs, a circle and a figure eight.","Темп и размер":"Speed and size","Скорость, размер и цвет точки, фон и задержка по краям.":"Dot speed, size and colour, background and a pause at the edges.","Звук и время":"Sound and timing","Звуковой маркер, таймер или ограничение по числу повторов.":"Sound cue, timer or a set number of repetitions.","Зачем в EMDR движения глаз":"Why EMDR uses eye movements","EMDR, или ДПДГ, — метод психотерапии, который применяют при посттравматическом стрессовом расстройстве (ПТСР). Один из элементов метода — следить взглядом за движением.":"EMDR is a form of psychotherapy used for post-traumatic stress disorder (PTSD). Following movement with your eyes is one element of the method.","В лабораторных экспериментах движения глаз во время воспоминания о неприятном событии иногда снижали субъективную яркость и эмоциональность воспоминания. Это не означает, что одно только слежение за точкой лечит ПТСР.":"In laboratory experiments, eye movements while recalling an unpleasant event sometimes reduced how vivid or emotional the memory felt. This does not mean that following a dot alone treats PTSD.","Тренажёр помогает задать ритм движения глаз. Можно познакомиться с этим элементом метода или использовать приложение во время сессии со специалистом.":"The trainer sets a rhythm for eye movements. Use it to explore this element of EMDR or during a session with a trained clinician.","Исследование движений глаз и воспоминаний":"Study of eye movements and memories","Систематический обзор EMDR при ПТСР":"Systematic review of EMDR for PTSD","Клинические рекомендации NICE по ПТСР":"NICE guidelines for PTSD","Частые вопросы":"Frequently asked questions","Как остановить движение?":"How do I stop the movement?","Нажмите кнопку «Пауза» на экране или пробел на клавиатуре.":"Select Pause or press Space on your keyboard.","Анимация движения шарика":"Moving dot animation","Пауза":"Pause","Пробел":"Start","Полный экран":"Full screen","Управление":"Controls","Назад на лендинг":"Back to home","← Назад":"← Back","пробел/пауза ·":"start/pause ·","сброс ·":"reset ·","скорость ·":"speed ·","полный экран":"full screen","Настройки":"Settings","Сменить тему":"Switch theme","Скрыть настройки":"Hide settings","Выбор направления":"Choose paths","Диагональ ↗︎ (1↔4)":"Upward diagonal ↗︎ (1↔4)","Диагональ ↘︎ (5↔2)":"Downward diagonal ↘︎ (5↔2)","Горизонталь по центру (0↔3)":"Centre horizontal (0↔3)","Горизонталь сверху (5↔4)":"Top horizontal (5↔4)","Горизонталь снизу (1↔2)":"Bottom horizontal (1↔2)","Вертикаль слева (5↔1)":"Left vertical (5↔1)","Вертикаль справа (4↔2)":"Right vertical (4↔2)","Восьмёрка (∞)":"Figure eight (∞)","Полукруг слева":"Left semicircle","Полукруг справа":"Right semicircle","Полный круг":"Full circle","Клик — включить или снять траекторию.":"Select a path to turn it on or off.","Повторы и таймер":"Repetitions and timer","Повторы":"Repetitions","Количество повторов":"Number of repetitions","Бесконечное движение":"Continuous movement","Таймер, минуты":"Timer, minutes","Режим: число, ∞ или таймер (мин). 0 — отключает таймер. Для быстрых правок — клавиши ↑/↓.":"Choose a count, ∞, or a timer in minutes. Set 0 to turn off the timer. Use ↑/↓ to adjust values.","Скорость и вид":"Speed and appearance","Скорость":"Speed","Размер шарика":"Dot size","Пауза по краям":"Pause at edges","3D‑эффект шарика":"3D dot effect","Готовые цветовые схемы":"Colour presets","Цветовые схемы":"Colour presets","Классика — тёмный фон, тёплый золотой шарик":"Classic — dark background, warm gold dot","Классика":"Classic","Океан — глубокий синий фон, бирюзовый шарик":"Ocean — deep blue background, teal dot","Океан":"Ocean","Сумерки — тёмный фиолетовый фон, лавандовый шарик":"Twilight — dark purple background, lavender dot","Сумерки":"Twilight","Бирюза — тёмный бирюзовый фон, тёплый оранжевый шарик":"Teal — dark teal background, warm orange dot","Бирюза":"Teal","Минимализм — светлый фон, тёмный шарик":"Minimal — light background, dark dot","Минимализм":"Minimal","Цвет фона":"Background colour","Цвет шарика":"Dot colour","Звук":"Sound","Звуковой маркер":"Sound cue","Громкость":"Volume","Проверка":"Check","Тест звука":"Test sound","Если звука не слышно: проверьте громкость устройства/вкладки и что не включён беззвучный режим.":"If you can't hear anything, check your device or tab volume and make sure it isn't muted.","Важно: безопасность":"Safety notes","Это учебный/помогающий инструмент, а не медицинское устройство.":"This is an educational support tool, not a medical device.","Если появляются неприятные ощущения (головокружение, тошнота, перенапряжение) — остановитесь и сделайте паузу.":"Stop and take a break if you feel dizzy, nauseated or strained.","При работе с травмой лучше опираться на специалиста.":"For trauma-focused work, seek support from a trained clinician.","Настройки доступны на паузе. Нажмите «Пробел», чтобы продолжить.":"Settings are available while paused. Press Space to continue.","Полноэкранный режим: включён.":"Full screen is on.","Полноэкранный режим: выключен (включите через кнопку «Полный экран»).":"Full screen is off. Select Full screen to turn it on.","Идёт":"Running","линия":"line","восьмёрка (∞)":"figure eight (∞)","полный круг":"full circle","полукруг слева":"left semicircle","полукруг справа":"right semicircle","маршрут":"path","точек":"points","звук":"sound","звук выкл.":"sound off","повторы":"repeats","Поддержать проект":"Support the project","Язык":"Language","Начать":"Start","На главную":"Back to home","Язык интерфейса":"Interface language","Выйти из полноэкранного режима":"Exit full screen","Нажмите, чтобы выбрать траекторию. Во время движения Tab переключает траектории, Shift + Tab возвращает к предыдущей.":"Select a path. While the dot is moving, press Tab for the next path or Shift + Tab for the previous one.","Следите взглядом за шариком на экране. Настройте его скорость, размер и траекторию.":"Follow the moving ball on the screen. Adjust its speed, size and path.","Настройте движение в своём темпе":"Set your own pace","Выберите траекторию":"Choose a path","Шарик может двигаться из стороны в сторону, по диагонали, по кругу или восьмёркой. Всего 11 вариантов.":"Move the ball side to side, diagonally, in a circle or in a figure eight. There are 11 paths in all.","Настройте скорость и внешний вид":"Adjust speed and appearance","Измените скорость, размер и цвет шарика, подберите фон. Если нужно, включите короткую паузу у края экрана.":"Change the speed, size and colour of the ball and choose a background. You can also add a brief pause at the edge.","Задайте ритм":"Set the rhythm","Включите звук, задайте число повторов или выберите, как часто будут меняться траектории.":"Turn on sound, set a repeat count or choose how often the path changes.","Громкость 0%. Прибавьте её и повторите тест.":"Volume is at 0%. Turn it up and try again.","Тестовый сигнал отправлен. Если его не слышно, проверьте, не выключен ли звук у вкладки.":"Test tone sent. If you did not hear it, check whether this tab is muted.","Браузер не запустил звук. Откройте файл в отдельной вкладке и повторите тест.":"The browser did not start audio. Open the file in a separate tab and try again.","Изначально выбраны все 11. Нажмите на значок, чтобы убрать или вернуть траекторию. Во время движения: Tab вперёд, Shift + Tab назад.":"All 11 paths are selected initially. Select an icon to remove or restore a path. While moving: Tab goes forward, Shift + Tab goes back.","Нужно ли что-то устанавливать?":"Do I need to install anything?","Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.":"No. Just open this page and select Open trainer. No account is needed.","На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.":"You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.","О проекте":"About the project","Все возможности тренажёра бесплатны. Поддержка в Telegram добровольная и не влияет на доступ.":"All trainer features are free. Support on Telegram is optional and does not affect access."};
+module.exports = {"К содержанию":"Skip to content","На этой странице":"On this page","Возможности":"Features","О методе":"About EMDR","Тренажёр движений глаз":"Eye movement trainer","Следите взглядом за точкой на экране. Настройте её скорость, размер и траекторию.":"Follow the dot on the screen. Adjust its speed, size and path.","Запустить тренажёр":"Open trainer","Бесплатно, без регистрации":"Free, no account needed","Пример движения":"Motion preview","Горизонтальная траектория":"Horizontal path","Запустить пример":"Play preview","Остановить пример":"Pause preview","Что можно настроить":"What you can adjust","Движение":"Motion","11 траекторий: линии, диагонали, дуги, круг и восьмёрка.":"11 paths: straight lines, diagonals, arcs, a circle and a figure eight.","Темп и размер":"Speed and size","Скорость, размер и цвет точки, фон и задержка по краям.":"Dot speed, size and colour, background and a pause at the edges.","Звук и время":"Sound and timing","Звуковой маркер, таймер или ограничение по числу повторов.":"Sound cue, timer or a set number of repetitions.","Зачем в EMDR движения глаз":"Why EMDR uses eye movements","EMDR, или ДПДГ, — метод психотерапии, который применяют при посттравматическом стрессовом расстройстве (ПТСР). Один из элементов метода — следить взглядом за движением.":"EMDR is a form of psychotherapy used for post-traumatic stress disorder (PTSD). Following movement with your eyes is one element of the method.","В лабораторных экспериментах движения глаз во время воспоминания о неприятном событии иногда снижали субъективную яркость и эмоциональность воспоминания. Это не означает, что одно только слежение за точкой лечит ПТСР.":"In laboratory experiments, eye movements while recalling an unpleasant event sometimes reduced how vivid or emotional the memory felt. This does not mean that following a dot alone treats PTSD.","Тренажёр помогает задать ритм движения глаз. Можно познакомиться с этим элементом метода или использовать приложение во время сессии со специалистом.":"The trainer sets a rhythm for eye movements. Use it to explore this element of EMDR or during a session with a trained clinician.","Исследование движений глаз и воспоминаний":"Study of eye movements and memories","Систематический обзор EMDR при ПТСР":"Systematic review of EMDR for PTSD","Клинические рекомендации NICE по ПТСР":"NICE guidelines for PTSD","Частые вопросы":"Frequently asked questions","Как остановить движение?":"How do I stop the movement?","Нажмите кнопку «Пауза» на экране или пробел на клавиатуре.":"Select Pause or press Space on your keyboard.","Анимация движения шарика":"Moving dot animation","Пауза":"Pause","Пробел":"Start","Полный экран":"Full screen","Управление":"Controls","Назад на лендинг":"Back to home","← Назад":"← Back","пробел/пауза ·":"start/pause ·","сброс ·":"reset ·","скорость ·":"speed ·","полный экран":"full screen","Настройки":"Settings","Сменить тему":"Switch theme","Скрыть настройки":"Hide settings","Выбор направления":"Choose paths","Диагональ ↗︎ (1↔4)":"Upward diagonal ↗︎ (1↔4)","Диагональ ↘︎ (5↔2)":"Downward diagonal ↘︎ (5↔2)","Горизонталь по центру (0↔3)":"Centre horizontal (0↔3)","Горизонталь сверху (5↔4)":"Top horizontal (5↔4)","Горизонталь снизу (1↔2)":"Bottom horizontal (1↔2)","Вертикаль слева (5↔1)":"Left vertical (5↔1)","Вертикаль справа (4↔2)":"Right vertical (4↔2)","Восьмёрка (∞)":"Figure eight (∞)","Полукруг слева":"Left semicircle","Полукруг справа":"Right semicircle","Полный круг":"Full circle","Клик — включить или снять траекторию.":"Select a path to turn it on or off.","Повторы и таймер":"Repetitions and timer","Повторы":"Repetitions","Количество повторов":"Number of repetitions","Бесконечное движение":"Continuous movement","Таймер, минуты":"Timer, minutes","Режим: число, ∞ или таймер (мин). 0 — отключает таймер. Для быстрых правок — клавиши ↑/↓.":"Choose a count, ∞, or a timer in minutes. Set 0 to turn off the timer. Use ↑/↓ to adjust values.","Скорость и вид":"Speed and appearance","Скорость":"Speed","Размер шарика":"Dot size","Пауза по краям":"Pause at edges","3D‑эффект шарика":"3D dot effect","Готовые цветовые схемы":"Colour presets","Цветовые схемы":"Colour presets","Классика — тёмный фон, тёплый золотой шарик":"Classic — dark background, warm gold dot","Классика":"Classic","Океан — глубокий синий фон, бирюзовый шарик":"Ocean — deep blue background, teal dot","Океан":"Ocean","Сумерки — тёмный фиолетовый фон, лавандовый шарик":"Twilight — dark purple background, lavender dot","Сумерки":"Twilight","Бирюза — тёмный бирюзовый фон, тёплый оранжевый шарик":"Teal — dark teal background, warm orange dot","Бирюза":"Teal","Минимализм — светлый фон, тёмный шарик":"Minimal — light background, dark dot","Минимализм":"Minimal","Цвет фона":"Background colour","Цвет шарика":"Dot colour","Звук":"Sound","Звуковой маркер":"Sound cue","Громкость":"Volume","Проверка":"Check","Тест звука":"Test sound","Если звука не слышно: проверьте громкость устройства/вкладки и что не включён беззвучный режим.":"If you can't hear anything, check your device or tab volume and make sure it isn't muted.","Важно: безопасность":"Safety notes","Это учебный/помогающий инструмент, а не медицинское устройство.":"This is an educational support tool, not a medical device.","Если появляются неприятные ощущения (головокружение, тошнота, перенапряжение) — остановитесь и сделайте паузу.":"Stop and take a break if you feel dizzy, nauseated or strained.","При работе с травмой лучше опираться на специалиста.":"For trauma-focused work, seek support from a trained clinician.","Настройки доступны на паузе. Нажмите «Пробел», чтобы продолжить.":"Settings are available while paused. Press Space to continue.","Полноэкранный режим: включён.":"Full screen is on.","Полноэкранный режим: выключен (включите через кнопку «Полный экран»).":"Full screen is off. Select Full screen to turn it on.","Идёт":"Running","линия":"line","восьмёрка (∞)":"figure eight (∞)","полный круг":"full circle","полукруг слева":"left semicircle","полукруг справа":"right semicircle","маршрут":"path","точек":"points","звук":"sound","звук выкл.":"sound off","повторы":"repeats","Поддержать проект":"Support the project","Язык":"Language","Начать":"Start","На главную":"Back to home","Язык интерфейса":"Interface language","Выйти из полноэкранного режима":"Exit full screen","Нажмите, чтобы выбрать траекторию. Во время движения Tab переключает траектории, Shift + Tab возвращает к предыдущей.":"Select a path. While the dot is moving, press Tab for the next path or Shift + Tab for the previous one.","Следите взглядом за шариком на экране. Настройте его скорость, размер и траекторию.":"Follow the moving ball on the screen. Adjust its speed, size and path.","Настройте движение в своём темпе":"Set your own pace","Выберите траекторию":"Choose a path","Шарик может двигаться из стороны в сторону, по диагонали, по кругу или восьмёркой. Всего 11 вариантов.":"Move the ball side to side, diagonally, in a circle or in a figure eight. There are 11 paths in all.","Настройте скорость и внешний вид":"Adjust speed and appearance","Измените скорость, размер и цвет шарика, подберите фон. Если нужно, включите короткую паузу у края экрана.":"Change the speed, size and colour of the ball and choose a background. You can also add a brief pause at the edge.","Задайте ритм":"Set the rhythm","Включите звук, задайте число повторов или выберите, как часто будут меняться траектории.":"Turn on sound, set a repeat count or choose how often the path changes.","Громкость 0%. Прибавьте её и повторите тест.":"Volume is at 0%. Turn it up and try again.","Тестовый сигнал отправлен. Если его не слышно, проверьте, не выключен ли звук у вкладки.":"Test tone sent. If you did not hear it, check whether this tab is muted.","Браузер не запустил звук. Откройте файл в отдельной вкладке и повторите тест.":"The browser did not start audio. Open the file in a separate tab and try again.","Изначально выбраны все 11. Нажмите на значок, чтобы убрать или вернуть траекторию. Во время движения: Tab вперёд, Shift + Tab назад.":"All 11 paths are selected initially. Select an icon to remove or restore a path. While moving: Tab goes forward, Shift + Tab goes back.","Нужно ли что-то устанавливать?":"Do I need to install anything?","Нет. Просто откройте эту страницу и нажмите «Запустить тренажёр». Аккаунт не нужен.":"No. Just open this page and select Open trainer. No account is needed.","На телефоне можно попробовать тренажёр. Лучше открыть его на ноутбуке или мониторе и развернуть на весь экран: так у шарика будет больше места для движения, а взгляд сможет пройти более широкую траекторию.":"You can try the trainer on a phone. For a more comfortable view, open it on a laptop or monitor in full screen: the ball will have more room to move, and your eyes can follow a wider path.","О проекте":"About the project","Все возможности тренажёра бесплатны. Поддержка в Telegram добровольная и не влияет на доступ.":"All trainer features are free. Support on Telegram is optional and does not affect access.","Диагональ":"Diagonal","Восьмёрка":"Figure eight"};
 }},cache=Object.create(null);
 function require(id){if(cache[id])return cache[id].exports;if(!Object.hasOwn(entries,id))throw Error('Unknown module '+id);const m=cache[id]={exports:{}};entries[id](require,m,m.exports);return m.exports;}require('client');})();</script><!--
 React / React DOM used to generate static markup (no React runtime shipped).

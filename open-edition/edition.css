@@ -1,30 +1,8 @@
-.ed-page { --font-sans:system-ui; }
-.ed-page :where(p,h2,dd,dl,ul) {margin:0}
-.ed-page button {font:inherit}
-.ed-page button.ed-primary {font-weight:680;cursor:pointer;border:0}
-.ed-page .ed-previewButton {border:0;background:transparent}
-.ed-page a {color:inherit}
-.ed-page .ed-source {color:var(--plum)}
-.ed-page .ed-brand,.ed-page .ed-nav a {text-decoration:none}
-.ed-page .ed-sources {padding:0;margin-top:12px}
-.ed-questions summary::after {content:"+";font-size:1.5em;color:var(--plum)}
-.ed-questions details[open] summary::after {content:"−"}
-.ed-previewFooter {flex-wrap:wrap}
-.ed-auth {overflow:visible}
-.ed-brand {min-width:0}
-.ed-brand svg {width:26px}
-.ed-headerInner {gap:12px}
-.ed-intro h1 {overflow-wrap:normal}
-.ed-page noscript {display:block}
 .ed-page[hidden],.app[inert] {display:none!important}
-.ed-page .edition-languages {display:flex;gap:4px;color:#4a316b}
-.edition-languages {display:inline-flex;gap:3px;white-space:nowrap;align-items:center;color:inherit}
-.edition-languages button {border:1px solid currentColor;border-radius:6px;min-width:34px;min-height:36px;padding:2px 4px;background:transparent;color:inherit;font:600 12px system-ui;cursor:pointer}
-.edition-languages button[aria-pressed="true"] {background:#4a316b;color:white;border-color:#967db6}
 body.isRunning #btnToggle {display:inline-flex;pointer-events:auto}
 body.isRunning #btnBack {display:none}
 .drawerHeaderActions {flex-wrap:wrap}
-.app :focus-visible {outline:2px solid #ba8df1;outline-offset:3px}
+.app :focus-visible {outline:2px solid #419e8c;outline-offset:3px}
 @media (max-width:380px){.ed-brand{font-size:15px}.ed-headerInner{gap:7px}.drawerHeaderActions{gap:3px}.drawerHeaderActions .iconBtnWide{font-size:12px}}
 #drawerStart {width:100%;margin-bottom:10px;justify-content:center}
 body.isRunning .hud {z-index:4}
@@ -33,14 +11,16 @@ body.isRunning #reopenSettings, body.isDrawerOpen #reopenSettings {display:none}
 
 /* Paused controls: one stable toolbar, one primary action. */
 .drawer {
-  --panel-accent: #d7bcf6;
-  --panel-accent-ink: #2d1848;
-  --panel-selected: #3a2a4b;
+  --d-bg:#102826; --d-muted:#b6cdc7; --d-accent:#93e1ca; --d-accent-rgb:147,225,202;
+  --panel-accent: #93e1ca;
+  --panel-accent-ink: #102f2b;
+  --panel-selected: #25534a;
 }
 body.theme-light .drawer {
-  --panel-accent: #54367a;
+  --d-bg:#fafaf6; --d-muted:#526862; --d-accent:#146354; --d-accent-rgb:20,99,84;
+  --panel-accent: #146354;
   --panel-accent-ink: #fff;
-  --panel-selected: #e8ddf5;
+  --panel-selected: #ceeae0;
 }
 .drawer .drawerHeader {gap:6px;min-height:64px;padding-block:calc(env(safe-area-inset-top, 0px) + 7px) 7px}
 .drawer .drawerHeadText {display:flex;align-items:center;gap:7px;min-width:0}
@@ -61,7 +41,12 @@ body.theme-light .drawer {
 .panelOptions .edition-languages button[aria-pressed="true"] {background:var(--panel-selected);color:var(--d-text)}
 #soundTestStatus:empty {display:none}
 
-.ed-actions .ed-screenAdvice {max-width:48ch;font-size:14px;line-height:1.55;text-wrap:pretty}
-
-.ed-aboutBody {display:grid;gap:12px;max-width:62ch;font-size:15px;line-height:1.65;color:var(--secondary)}
-.ed-aboutBody .ed-support {color:var(--plum);text-underline-offset:3px}
+.panelOptions button {cursor:pointer;font-weight:600}
+.panelOptions .edition-languages button {background:transparent}
+.panelOptions .edition-languages button[aria-pressed=true] {background:var(--panel-accent);color:var(--panel-accent-ink)}
+.drawer input {accent-color:var(--d-accent)}
+.drawer .dirBtn[aria-pressed=true] {box-shadow:none!important}
+.drawer .dirBtn[aria-pressed=true] svg rect {fill:transparent!important}
+.drawer .dirBtn svg :is(line,path,circle) {stroke-width:2.5!important}
+.hud .hudBtnPrimary {background:#93e1ca;color:#102f2b;border-color:transparent}
+.hud .hudBtnPrimary:hover {background:#bbecde}
